@@ -64,11 +64,14 @@ Flutter 3 · Dart 3 · `firebase_core` · `firebase_auth` · `cloud_firestore` �
 ```
 docs/          PDFs for the milestone (+ diagram sources in docs/src)
 design/        wireframes/ and mockups/ (SVG, importable into Figma), previews/ (PNG), FIGMA.md
+lib/core/      theme/ (Notebook palette, type scale, light/dark) and widgets/ (shared UI parts)
 lib/data/      models/ (plain Dart classes) and local/ (SQLite schema, DAOs, LocalStore)
+lib/features/  screens; for now style_guide/ shows the theme and widgets
+assets/fonts/  Bricolage Grotesque and Literata (variable fonts, OFL)
 test/          unit tests; test/local runs the database against in-memory SQLite
 ```
 
-Screens, Firebase and navigation come in the next milestone. The on-device database is already in place.
+Screens, Firebase and navigation come next. The on-device database, the theme (light and dark, contrast checked in tests) and the shared widgets are already in place; the app currently opens on a style guide page.
 
 ## Local database (sqflite)
 
