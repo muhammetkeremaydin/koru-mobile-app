@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   path: ^1.9.0
+  shared_preferences: ^2.5.3
   sqflite: ^2.4.1
 
 dev_dependencies:
@@ -20,3 +21,17 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  assets:
+    - assets/fonts/OFL-BricolageGrotesque.txt
+    - assets/fonts/OFL-Literata.txt
+
+  # Variable fonts from Google Fonts (SIL Open Font License); weights and
+  # optical sizes are picked with FontVariation in lib/core/theme/koru_text.dart.
+  fonts:
+    - family: BricolageGrotesque
+      fonts:
+        - asset: assets/fonts/BricolageGrotesque-Variable.ttf
+    - family: Literata
+      fonts:
+        - asset: assets/fonts/Literata-Variable.ttf
