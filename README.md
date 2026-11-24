@@ -66,12 +66,13 @@ docs/          PDFs for the milestone (+ diagram sources in docs/src)
 design/        wireframes/ and mockups/ (SVG, importable into Figma), previews/ (PNG), FIGMA.md
 lib/core/      theme/ (Notebook palette, type scale, light/dark) and widgets/ (shared UI parts)
 lib/data/      models/ (plain Dart classes) and local/ (SQLite schema, DAOs, LocalStore)
-lib/features/  screens; for now style_guide/ shows the theme and widgets
+lib/app/       routing (go_router: login guard, 4 tabs with their own back stacks), session
+lib/features/  one folder per screen group (auth, groups, home, meetings, plan, profile)
 assets/fonts/  Bricolage Grotesque and Literata (variable fonts, OFL)
 test/          unit tests; test/local runs the database against in-memory SQLite
 ```
 
-Screens, Firebase and navigation come next. The on-device database, the theme (light and dark, contrast checked in tests) and the shared widgets are already in place; the app currently opens on a style guide page.
+Already in place: the on-device database, the theme (light and dark, contrast checked in tests), the shared widgets and navigation between all screens of the design (login, group picker, the four tabs, full-screen review and book pages). Screen contents, Open Library and Firebase come next; until then each screen shows what it will hold.
 
 ## Local database (sqflite)
 

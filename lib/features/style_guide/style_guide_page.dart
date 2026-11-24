@@ -8,8 +8,8 @@ enum _Tab { book, meeting }
 
 enum _Status { reading, finished, abandoned }
 
-/// Temporary first screen: shows the theme and the shared widgets in light
-/// and dark mode until the real screens arrive with navigation.
+/// Shows the theme and the shared widgets in light and dark mode
+/// (Profil > Stil rehberi).
 class StyleGuidePage extends StatefulWidget {
   const StyleGuidePage({super.key, required this.themeController});
 
@@ -33,7 +33,10 @@ class _StyleGuidePageState extends State<StyleGuidePage> {
 
     Widget section(String title) => Padding(
           padding: const EdgeInsets.only(top: 28, bottom: 12),
-          child: HighlightLabel(title),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: HighlightLabel(title),
+          ),
         );
 
     return Scaffold(
@@ -59,7 +62,10 @@ class _StyleGuidePageState extends State<StyleGuidePage> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(28, 20, 20, 40),
           children: [
-            const HighlightLabel('Stil rehberi'),
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: HighlightLabel('Stil rehberi'),
+            ),
             const SizedBox(height: 12),
             Text('Kitap kulübünün defteri', style: text.displayMedium),
             const SizedBox(height: 8),

@@ -1,10 +1,14 @@
 import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
+import 'app/router.dart';
+import 'app/routes.dart';
+import 'app/session_controller.dart';
 import 'core/theme/koru_theme.dart';
 import 'core/theme/theme_controller.dart';
-import 'features/style_guide/style_guide_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,24 +33,55 @@ void _registerFontLicenses() {
   });
 }
 
-/// Root widget. Navigation and the real screens come next; for now the app
-/// opens on the style guide so the theme can be checked on a device.
-class KoruApp extends StatelessWidget {
-  const KoruApp({super.key, required this.themeController});
+/// Root widget: provides the theme and session controllers and hands
+/// navigation to go_router. [session] and [initialLocation] exist for tests.
+class KoruApp extends StatefulWidget {
+  const KoruApp({
+    super.key,
+    required this.themeController,
+    this.session,
+    this.initialLocation = Routes.home,
+  });
 
   final ThemeController themeController;
+  final SessionController? session;
+  final String initialLocation;
+
+  @override
+  State<KoruApp> createState() => _KoruAppState();
+}
+
+class _KoruAppState extends State<KoruApp> {
+  late final SessionController _session =
+      widget.session ?? SessionController();
+  late final GoRouter _router =
+      buildRouter(_session, initialLocation: widget.initialLocation);
+
+  @override
+  void dispose() {
+    _router.dispose();
+    if (widget.session == null) _session.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: themeController,
-      builder: (context, _) => MaterialApp(
-        title: 'Koru',
-        debugShowCheckedModeBanner: false,
-        theme: buildKoruTheme(Brightness.light),
-        darkTheme: buildKoruTheme(Brightness.dark),
-        themeMode: themeController.mode,
-        home: StyleGuidePage(themeController: themeController),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<ThemeController>.value(
+          value: widget.themeController,
+        ),
+        ChangeNotifierProvider<SessionController>.value(value: _session),
+      ],
+      child: Consumer<ThemeController>(
+        builder: (context, theme, _) => MaterialApp.router(
+          title: 'Koru',
+          debugShowCheckedModeBanner: false,
+          theme: buildKoruTheme(Brightness.light),
+          darkTheme: buildKoruTheme(Brightness.dark),
+          themeMode: theme.mode,
+          routerConfig: _router,
+        ),
       ),
     );
   }
