@@ -38,6 +38,12 @@ abstract interface class LocalStore {
     String groupId, {
     String? query,
   });
+  /// Planned meetings from now on with their book and [uid]'s answer,
+  /// soonest first.
+  Future<List<MeetingHistoryItem>> upcomingForMember(String uid, String groupId);
+
+  /// One meeting with its book, [uid]'s answer and ratings; null if unknown.
+  Future<MeetingHistoryItem?> meetingForMember(String uid, String meetingId);
   Future<void> setRsvp(String uid, String meetingId, {required bool coming});
 
   // Reviews: the review screen (06) has a "Kitap" and a "Buluşma" tab.

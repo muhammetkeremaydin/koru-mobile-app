@@ -5,22 +5,34 @@ import 'package:flutter/foundation.dart';
 /// In-memory for now; step 6 backs it with Firebase Auth and remembers the
 /// selected group on the device.
 class SessionController extends ChangeNotifier {
-  SessionController({bool signedIn = false, String? groupId, String? groupName})
-      : _signedIn = signedIn,
+  SessionController({
+    bool signedIn = false,
+    String? uid,
+    String? displayName,
+    String? groupId,
+    String? groupName,
+  })  : _signedIn = signedIn || uid != null,
+        _uid = uid,
+        _displayName = displayName,
         _groupId = groupId,
         _groupName = groupName;
 
   bool _signedIn;
+  String? _uid;
+  String? _displayName;
   String? _groupId;
   String? _groupName;
 
   bool get signedIn => _signedIn;
+  String? get uid => _uid;
+  String? get displayName => _displayName;
   String? get groupId => _groupId;
   String? get groupName => _groupName;
 
-  void signIn() {
-    if (_signedIn) return;
+  void signIn({required String uid, required String displayName}) {
     _signedIn = true;
+    _uid = uid;
+    _displayName = displayName;
     notifyListeners();
   }
 
@@ -32,6 +44,8 @@ class SessionController extends ChangeNotifier {
 
   void signOut() {
     _signedIn = false;
+    _uid = null;
+    _displayName = null;
     _groupId = null;
     _groupName = null;
     notifyListeners();

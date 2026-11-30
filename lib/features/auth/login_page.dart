@@ -4,11 +4,33 @@ import 'package:provider/provider.dart';
 import '../../app/session_controller.dart';
 import '../../core/theme/koru_colors.dart';
 import '../../core/widgets/widgets.dart';
+import '../../data/local/local_store.dart';
 
 /// 01 · Giriş. The fields are not checked yet: Firebase Auth arrives in
-/// step 6. "Giriş yap" signs in and the router opens the group picker.
+/// step 6. Until then "Giriş yap" opens the demo account on the device and
+/// the router moves on to the group picker.
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
+
+  static const String demoUid = 'demo-efe';
+
+  Future<void> _signIn(BuildContext context) async {
+    final store = context.read<LocalStore>();
+    final session = context.read<SessionController>();
+    final messenger = ScaffoldMessenger.of(context);
+    final accounts = await store.accountsOnDevice();
+    if (accounts.isEmpty) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Telefonda kayıtlı hesap yok.')),
+      );
+      return;
+    }
+    final account = accounts.firstWhere(
+      (a) => a.uid == demoUid,
+      orElse: () => accounts.first,
+    );
+    session.signIn(uid: account.uid, displayName: account.displayName);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,11 +66,11 @@ class LoginPage extends StatelessWidget {
               const SizedBox(height: 28),
               KoruPrimaryButton(
                 label: 'Giriş yap',
-                onPressed: () => context.read<SessionController>().signIn(),
+                onPressed: () => _signIn(context),
               ),
               const SizedBox(height: 16),
               Text(
-                'Şimdilik her giriş kabul ediliyor; gerçek hesaplar '
+                'Şimdilik demo hesabıyla giriş yapılıyor; gerçek hesaplar '
                 'Firebase bağlanınca gelecek.',
                 style: text.bodySmall,
               ),

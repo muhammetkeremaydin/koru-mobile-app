@@ -122,6 +122,17 @@ class SqliteLocalStore implements LocalStore {
       MeetingDao(_db).history(uid, groupId, _clock(), query: query);
 
   @override
+  Future<List<MeetingHistoryItem>> upcomingForMember(
+    String uid,
+    String groupId,
+  ) =>
+      MeetingDao(_db).upcomingForMember(uid, groupId, _clock());
+
+  @override
+  Future<MeetingHistoryItem?> meetingForMember(String uid, String meetingId) =>
+      MeetingDao(_db).forMember(uid, meetingId);
+
+  @override
   Future<void> setRsvp(String uid, String meetingId, {required bool coming}) =>
       MeetingDao(_db).setRsvp(uid, meetingId, coming: coming, at: _clock());
 

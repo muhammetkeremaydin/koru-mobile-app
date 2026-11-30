@@ -1,0 +1,157 @@
+import 'package:koru/data/local/local_store.dart';
+import 'package:koru/data/models/models.dart';
+
+/// In-memory [LocalStore] for widget tests. Real sqflite calls do not
+/// finish inside the fake clock of testWidgets, these do. Only what the
+/// screens of step 3 use is written; any other call fails the test loudly.
+class FakeLocalStore implements LocalStore {
+  FakeLocalStore({DateTime? now}) : now = now ?? DateTime.now() {
+    DateTime day(int d) => DateTime(this.now.year, this.now.month,
+        this.now.day + d, 19);
+    accounts.add(Account(
+      uid: 'demo-efe',
+      email: 'efe@ornek.com',
+      displayName: 'Efe',
+      lastLoginAt: this.now,
+    ));
+    memberships['demo-efe'] = const [
+      Membership(
+        group: ClubGroup(id: 'demo-moda', name: 'Moda Okurları'),
+        role: GroupRole.admin,
+      ),
+      Membership(
+        group: ClubGroup(id: 'demo-ytu', name: 'YTÜ Kitap Kulübü'),
+        role: GroupRole.member,
+      ),
+    ];
+    for (final b in const [
+      Book(id: 'madonna', title: 'Kürk Mantolu Madonna', author: 'Sabahattin Ali'),
+      Book(id: 'donusum', title: 'Dönüşüm', author: 'Franz Kafka'),
+      Book(id: 'tutunamayanlar', title: 'Tutunamayanlar', author: 'Oğuz Atay'),
+      Book(id: 'memed', title: 'İnce Memed', author: 'Yaşar Kemal'),
+    ]) {
+      books[b.id] = b;
+    }
+    meetings.addAll([
+      Meeting(
+        id: 'demo-m1',
+        groupId: 'demo-moda',
+        bookId: 'madonna',
+        date: day(-84),
+        location: 'Moda Sahili, çay bahçesi',
+        status: MeetingStatus.done,
+      ),
+      Meeting(
+        id: 'demo-m2',
+        groupId: 'demo-moda',
+        bookId: 'donusum',
+        date: day(-56),
+        location: 'Kadıköy, kitapçı kafe',
+        status: MeetingStatus.done,
+      ),
+      Meeting(
+        id: 'demo-m4',
+        groupId: 'demo-moda',
+        bookId: 'tutunamayanlar',
+        date: day(7),
+        location: 'Kadıköy, kitapçı kafe',
+        chapterRange: '1-4. bölüm',
+      ),
+      Meeting(
+        id: 'demo-y1',
+        groupId: 'demo-ytu',
+        bookId: 'memed',
+        date: day(-14),
+        location: 'Davutpaşa Kampüsü, kütüphane',
+        status: MeetingStatus.done,
+      ),
+    ]);
+    rsvps['demo-efe|demo-m1'] = true;
+    rsvps['demo-efe|demo-m2'] = false;
+    meetingRatings['demo-efe|demo-m1'] = 9;
+    bookRatings['demo-efe|madonna'] = 8;
+  }
+
+  final DateTime now;
+  final List<Account> accounts = [];
+  final Map<String, List<Membership>> memberships = {};
+  final Map<String, Book> books = {};
+  final List<Meeting> meetings = [];
+  final Map<String, bool> rsvps = {};
+  final Map<String, int> meetingRatings = {};
+  final Map<String, int> bookRatings = {};
+
+  MeetingHistoryItem _item(String uid, Meeting m) => MeetingHistoryItem(
+        meeting: m,
+        book: books[m.bookId]!,
+        coming: rsvps['$uid|${m.id}'],
+        myMeetingRating: meetingRatings['$uid|${m.id}'],
+        myBookRating: bookRatings['$uid|${m.bookId}'],
+      );
+
+  @override
+  Future<List<Account>> accountsOnDevice() async => List.of(accounts);
+
+  @override
+  Future<List<Membership>> groupsOf(String uid) async =>
+      memberships[uid] ?? const [];
+
+  @override
+  Future<List<MeetingHistoryItem>> upcomingForMember(
+    String uid,
+    String groupId,
+  ) async {
+    final list = meetings
+        .where((m) =>
+            m.groupId == groupId &&
+            m.status == MeetingStatus.planned &&
+            !m.date.isBefore(now))
+        .toList()
+      ..sort((a, b) => a.date.compareTo(b.date));
+    return [for (final m in list) _item(uid, m)];
+  }
+
+  @override
+  Future<List<MeetingHistoryItem>> meetingHistory(
+    String uid,
+    String groupId, {
+    String? query,
+  }) async {
+    final q = query?.trim().toLowerCase() ?? '';
+    final list = meetings.where((m) {
+      if (m.groupId != groupId) return false;
+      final past = m.status == MeetingStatus.done ||
+          (m.status == MeetingStatus.planned && m.date.isBefore(now));
+      if (!past) return false;
+      if (q.isEmpty) return true;
+      final b = books[m.bookId]!;
+      return '${b.title} ${b.author} ${m.location}'.toLowerCase().contains(q);
+    }).toList()
+      ..sort((a, b) => b.date.compareTo(a.date));
+    return [for (final m in list) _item(uid, m)];
+  }
+
+  @override
+  Future<MeetingHistoryItem?> meetingForMember(
+    String uid,
+    String meetingId,
+  ) async {
+    for (final m in meetings) {
+      if (m.id == meetingId) return _item(uid, m);
+    }
+    return null;
+  }
+
+  @override
+  Future<void> setRsvp(
+    String uid,
+    String meetingId, {
+    required bool coming,
+  }) async {
+    rsvps['$uid|$meetingId'] = coming;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnimplementedError('FakeLocalStore: ${invocation.memberName}');
+}

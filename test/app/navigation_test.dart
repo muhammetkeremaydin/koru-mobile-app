@@ -6,8 +6,11 @@ import 'package:koru/core/theme/theme_controller.dart';
 import 'package:koru/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../helpers/fake_local_store.dart';
+
 SessionController _signedIn() => SessionController(
-      signedIn: true,
+      uid: 'demo-efe',
+      displayName: 'Efe',
       groupId: 'demo-moda',
       groupName: 'Moda Okurları',
     );
@@ -21,6 +24,7 @@ Future<ThemeController> _pumpApp(
   final theme = await ThemeController.load();
   await tester.pumpWidget(KoruApp(
     themeController: theme,
+    store: FakeLocalStore(),
     session: session ?? SessionController(),
     initialLocation: location,
   ));
@@ -41,11 +45,13 @@ void main() {
 
     await tester.tap(find.text('Giriş yap'));
     await tester.pumpAndSettle();
-    expect(find.text('Grubunu seç'), findsOneWidget);
+    expect(find.text('Merhaba Efe, grubunu seç'), findsOneWidget);
+    expect(find.text('Yönetici'), findsOneWidget);
 
     await tester.tap(find.text('Moda Okurları'));
     await tester.pumpAndSettle();
-    expect(find.text('03 · ANA SAYFA'), findsOneWidget);
+    expect(find.text('SIRADAKİ BULUŞMA'), findsOneWidget);
+    expect(find.text('Tutunamayanlar'), findsOneWidget);
     for (final label in ['Ana sayfa', 'Buluşmalar', 'Plan', 'Profil']) {
       expect(_tab(label), findsOneWidget);
     }
@@ -58,11 +64,11 @@ void main() {
 
   testWidgets('each tab keeps its own back stack', (tester) async {
     await _pumpApp(tester, session: _signedIn(), location: Routes.meetings);
-    expect(find.text('04 · BULUŞMALAR'), findsOneWidget);
+    expect(find.text('ÖNCEKİ BULUŞMALAR'), findsOneWidget);
 
-    await tester.tap(find.text('Buluşmayı aç'));
+    await tester.tap(find.text('Dönüşüm'));
     await tester.pumpAndSettle();
-    expect(find.text('05 · BULUŞMA DETAYI'), findsOneWidget);
+    expect(find.text('Gelemeyeceğini söylemiştin.'), findsOneWidget);
 
     await tester.tap(_tab('Plan'));
     await tester.pumpAndSettle();
@@ -70,12 +76,12 @@ void main() {
 
     await tester.tap(_tab('Buluşmalar'));
     await tester.pumpAndSettle();
-    expect(find.text('05 · BULUŞMA DETAYI'), findsOneWidget);
+    expect(find.text('Gelemeyeceğini söylemiştin.'), findsOneWidget);
 
     // Tapping the open tab again goes back to its first screen.
     await tester.tap(_tab('Buluşmalar'));
     await tester.pumpAndSettle();
-    expect(find.text('04 · BULUŞMALAR'), findsOneWidget);
+    expect(find.text('ÖNCEKİ BULUŞMALAR'), findsOneWidget);
   });
 
   testWidgets('review opens full screen and goes back to the meeting',
@@ -83,8 +89,9 @@ void main() {
     await _pumpApp(
       tester,
       session: _signedIn(),
-      location: Routes.meeting('demo-m1'),
+      location: Routes.meeting('demo-m2'),
     );
+    await tester.ensureVisible(find.text('Değerlendirmeni ekle'));
     await tester.tap(find.text('Değerlendirmeni ekle'));
     await tester.pumpAndSettle();
     expect(find.text('06 · DEĞERLENDİR'), findsOneWidget);
@@ -92,15 +99,15 @@ void main() {
 
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.text('05 · BULUŞMA DETAYI'), findsOneWidget);
+    expect(find.text('Dönüşüm'), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 
   testWidgets('home opens a meeting in the Buluşmalar tab', (tester) async {
     await _pumpApp(tester, session: _signedIn());
-    await tester.tap(find.text('Buluşmayı aç'));
+    await tester.tap(find.text('Tutunamayanlar'));
     await tester.pumpAndSettle();
-    expect(find.text('Buluşma demo-m4'), findsOneWidget);
+    expect(find.text('PLANLANDI'), findsOneWidget);
     final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
     expect(bar.selectedIndex, 1);
   });
@@ -128,6 +135,6 @@ void main() {
     expect(find.text('Sayfa bulunamadı'), findsOneWidget);
     await tester.tap(find.text('Ana sayfaya dön'));
     await tester.pumpAndSettle();
-    expect(find.text('03 · ANA SAYFA'), findsOneWidget);
+    expect(find.text('SIRADAKİ BULUŞMA'), findsOneWidget);
   });
 }

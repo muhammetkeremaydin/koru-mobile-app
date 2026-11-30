@@ -80,7 +80,30 @@ ORDER BY m.date DESC''', [uid, uid, uid]);
     return rows.map(_historyItem).toList();
   }
 
-  /// Shared by [history] and [attended]; takes uid three times.
+  /// Planned meetings of [groupId] from [now] on, soonest first, with the
+  /// book and what [uid] answered (Ana sayfa, "Yaklaşan" list).
+  Future<List<MeetingHistoryItem>> upcomingForMember(
+    String uid,
+    String groupId,
+    DateTime now,
+  ) async {
+    final rows = await _db.rawQuery('''
+$_selectWithMine
+WHERE m.group_id = ? AND m.status = 'planned' AND m.date >= ?
+ORDER BY m.date ASC''', [uid, uid, uid, groupId, now.millisecondsSinceEpoch]);
+    return rows.map(_historyItem).toList();
+  }
+
+  /// One meeting with its book and [uid]'s answer and ratings
+  /// (Buluşma detayı); null if the id is unknown.
+  Future<MeetingHistoryItem?> forMember(String uid, String meetingId) async {
+    final rows = await _db.rawQuery('''
+$_selectWithMine
+WHERE m.id = ?''', [uid, uid, uid, meetingId]);
+    return rows.isEmpty ? null : _historyItem(rows.first);
+  }
+
+  /// Shared by the member queries above; takes uid three times.
   static const String _selectWithMine = '''
 SELECT m.*,
        b.title     AS book_title,
