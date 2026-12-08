@@ -5,10 +5,20 @@ import 'package:provider/provider.dart';
 import '../../app/routes.dart';
 import '../../app/session_controller.dart';
 import '../../core/widgets/widgets.dart';
+import '../../data/models/models.dart';
 
-/// 07 · Plan: voting on the next book.
+/// 07 · Plan: voting on the next book. The list and the votes live in
+/// Firestore and come with step 6; "Kitap öner" (08) already works.
 class PlanPage extends StatelessWidget {
   const PlanPage({super.key});
+
+  Future<void> _suggest(BuildContext context) async {
+    final book = await context.push<Book>(Routes.suggestBook);
+    if (book == null || !context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('«${book.title}» plana önerildi.')),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +34,7 @@ class PlanPage extends StatelessWidget {
           KoruOutlinedButton(
             label: 'Kitap öner',
             icon: Icons.add,
-            onPressed: () => context.go(Routes.suggestBook),
+            onPressed: () => _suggest(context),
           ),
         ],
       ),

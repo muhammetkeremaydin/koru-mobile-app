@@ -13,6 +13,8 @@ import 'core/theme/theme_controller.dart';
 import 'data/local/demo_seed.dart';
 import 'data/local/local_store.dart';
 import 'data/local/sqlite_local_store.dart';
+import 'data/remote/book_catalog.dart';
+import 'data/remote/open_library_client.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -40,21 +42,23 @@ void _registerFontLicenses() {
   });
 }
 
-/// Root widget: provides the theme, the session, the on-device store and
-/// [DataSync], and hands navigation to go_router. [session] and
-/// [initialLocation] exist for tests.
+/// Root widget: provides the theme, the session, the on-device store,
+/// [DataSync] and the book catalog (Open Library), and hands navigation to
+/// go_router. [session], [catalog] and [initialLocation] exist for tests.
 class KoruApp extends StatefulWidget {
   const KoruApp({
     super.key,
     required this.themeController,
     required this.store,
     this.session,
+    this.catalog,
     this.initialLocation = Routes.home,
   });
 
   final ThemeController themeController;
   final LocalStore store;
   final SessionController? session;
+  final BookCatalog? catalog;
   final String initialLocation;
 
   @override
@@ -65,6 +69,9 @@ class _KoruAppState extends State<KoruApp> {
   late final SessionController _session =
       widget.session ?? SessionController();
   final DataSync _sync = DataSync();
+  late final OpenLibraryClient? _openLibrary =
+      widget.catalog == null ? OpenLibraryClient() : null;
+  late final BookCatalog _catalog = widget.catalog ?? _openLibrary!;
   late final GoRouter _router =
       buildRouter(_session, initialLocation: widget.initialLocation);
 
@@ -72,6 +79,7 @@ class _KoruAppState extends State<KoruApp> {
   void dispose() {
     _router.dispose();
     _sync.dispose();
+    _openLibrary?.close();
     if (widget.session == null) _session.dispose();
     super.dispose();
   }
@@ -86,6 +94,7 @@ class _KoruAppState extends State<KoruApp> {
         ChangeNotifierProvider<SessionController>.value(value: _session),
         Provider<LocalStore>.value(value: widget.store),
         ChangeNotifierProvider<DataSync>.value(value: _sync),
+        Provider<BookCatalog>.value(value: _catalog),
       ],
       child: Consumer<ThemeController>(
         builder: (context, theme, _) => MaterialApp.router(

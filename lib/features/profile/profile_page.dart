@@ -5,10 +5,19 @@ import 'package:provider/provider.dart';
 import '../../app/routes.dart';
 import '../../app/session_controller.dart';
 import '../../core/widgets/widgets.dart';
+import '../../data/models/models.dart';
 
 /// 09 · Profil. Step 5 adds "Okuduklarım" and "Buluşmalarım".
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
+
+  Future<void> _addBook(BuildContext context) async {
+    final book = await context.push<Book>(Routes.addBook);
+    if (book == null || !context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('«${book.title}» okuduklarına eklendi.')),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +33,7 @@ class ProfilePage extends StatelessWidget {
           KoruOutlinedButton(
             label: 'Okuduğum kitabı ekle',
             icon: Icons.add,
-            onPressed: () => context.go(Routes.addBook),
+            onPressed: () => _addBook(context),
           ),
           KoruOutlinedButton(
             label: 'Grubu değiştir',

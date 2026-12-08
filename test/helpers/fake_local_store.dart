@@ -3,7 +3,8 @@ import 'package:koru/data/models/models.dart';
 
 /// In-memory [LocalStore] for widget tests. Real sqflite calls do not
 /// finish inside the fake clock of testWidgets, these do. Only what the
-/// screens of step 3 use is written; any other call fails the test loudly.
+/// screens of steps 3 and 4 use is written; any other call fails the test
+/// loudly.
 class FakeLocalStore implements LocalStore {
   FakeLocalStore({DateTime? now}) : now = now ?? DateTime.now() {
     DateTime day(int d) => DateTime(this.now.year, this.now.month,
@@ -81,6 +82,10 @@ class FakeLocalStore implements LocalStore {
   final Map<String, int> meetingRatings = {};
   final Map<String, int> bookRatings = {};
 
+  /// Shelf entries and favorites, keyed 'uid|bookId'.
+  final Map<String, BookReview> shelfReviews = {};
+  final Set<String> favoriteKeys = {};
+
   MeetingHistoryItem _item(String uid, Meeting m) => MeetingHistoryItem(
         meeting: m,
         book: books[m.bookId]!,
@@ -150,6 +155,52 @@ class FakeLocalStore implements LocalStore {
   }) async {
     rsvps['$uid|$meetingId'] = coming;
   }
+
+  @override
+  Future<void> upsertBooks(List<Book> list) async {
+    for (final b in list) {
+      books[b.id] = b;
+    }
+  }
+
+  @override
+  Future<void> saveBookReview(
+    String uid,
+    Book book,
+    BookReviewInput review, {
+    BookReviewSource source = BookReviewSource.personal,
+  }) async {
+    final problems = review.problems(bookPages: book.pages);
+    if (problems.isNotEmpty) throw ArgumentError(problems.join('\n'));
+    books[book.id] = book;
+    shelfReviews['$uid|${book.id}'] = BookReview(
+      accountUid: uid,
+      input: review,
+      source: source,
+      updatedAt: now,
+    );
+    final rating = review.rating;
+    if (rating != null) bookRatings['$uid|${book.id}'] = rating;
+  }
+
+  @override
+  Future<BookReview?> bookReviewFor(String uid, String bookId) async =>
+      shelfReviews['$uid|$bookId'];
+
+  @override
+  Future<void> addFavorite(String uid, Book book) async {
+    books[book.id] = book;
+    favoriteKeys.add('$uid|${book.id}');
+  }
+
+  @override
+  Future<void> removeFavorite(String uid, String bookId) async {
+    favoriteKeys.remove('$uid|$bookId');
+  }
+
+  @override
+  Future<bool> isFavorite(String uid, String bookId) async =>
+      favoriteKeys.contains('$uid|$bookId');
 
   @override
   dynamic noSuchMethod(Invocation invocation) =>
