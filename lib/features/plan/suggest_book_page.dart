@@ -58,7 +58,8 @@ class _SuggestBody extends StatelessWidget {
           children: [
             const Align(
               alignment: Alignment.centerLeft,
-              child: HighlightLabel('Open Library'),
+              // Already upper case: trUpper would turn the i of a brand name into İ.
+              child: HighlightLabel('OPEN LIBRARY'),
             ),
             const SizedBox(height: 10),
             Text(
