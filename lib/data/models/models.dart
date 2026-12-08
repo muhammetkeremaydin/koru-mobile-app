@@ -1,5 +1,6 @@
 export 'account.dart';
 export 'book.dart';
+export 'book_search_result.dart';
 export 'club_group.dart';
 export 'meeting.dart';
 export 'profile_stats.dart';

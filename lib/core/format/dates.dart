@@ -20,6 +20,9 @@ String formatDay(DateTime d) =>
 String formatShortDate(DateTime d) =>
     '${d.day} ${kMonths[d.month - 1].substring(0, 3)} ${d.year}';
 
+/// "Ekim 2026" (month pickers: when a book was finished)
+String formatMonthYear(DateTime d) => '${kMonths[d.month - 1]} ${d.year}';
+
 /// "Kas" (for the date column of a list row)
 String formatShortMonth(DateTime d) => kMonths[d.month - 1].substring(0, 3);
 

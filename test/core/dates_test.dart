@@ -10,6 +10,7 @@ void main() {
     expect(formatTime(d), '19:00');
     expect(formatShortDate(d), '6 Ara 2026');
     expect(formatShortMonth(DateTime(2026, 2, 1)), 'Şub');
+    expect(formatMonthYear(DateTime(2026, 10, 3)), 'Ekim 2026');
   });
 
   test('relative days count calendar days, not hours', () {

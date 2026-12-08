@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show TextInputFormatter;
 
 import '../theme/koru_colors.dart';
 
@@ -16,6 +17,11 @@ class KoruTextField extends StatelessWidget {
     this.onChanged,
     this.errorText,
     this.textInputAction,
+    this.onSubmitted,
+    this.inputFormatters,
+    this.maxLines = 1,
+    this.minLines,
+    this.textCapitalization = TextCapitalization.none,
   });
 
   final String? label;
@@ -27,6 +33,11 @@ class KoruTextField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final String? errorText;
   final TextInputAction? textInputAction;
+  final ValueChanged<String>? onSubmitted;
+  final List<TextInputFormatter>? inputFormatters;
+  final int? maxLines;
+  final int? minLines;
+  final TextCapitalization textCapitalization;
 
   @override
   Widget build(BuildContext context) {
@@ -52,6 +63,11 @@ class KoruTextField extends StatelessWidget {
           obscureText: obscureText,
           onChanged: onChanged,
           textInputAction: textInputAction,
+          onSubmitted: onSubmitted,
+          inputFormatters: inputFormatters,
+          maxLines: maxLines,
+          minLines: minLines,
+          textCapitalization: textCapitalization,
           style: text.bodyLarge,
           cursorColor: c.primary,
           decoration: InputDecoration(
