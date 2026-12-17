@@ -32,7 +32,9 @@ class NotebookPaper extends StatelessWidget {
                 marginX: marginX,
               )
             : null,
-        child: child,
+        // Fill the screen even when the content is short, otherwise the
+        // paper would end with the last button of a form.
+        child: SizedBox.expand(child: child),
       ),
     );
   }

@@ -151,7 +151,12 @@ class ShelfRow extends StatelessWidget {
       ),
       child: Row(
         children: [
-          BookThumb(url: item.book.coverUrl, width: 36, height: 52),
+          BookThumb(
+            url: item.book.coverUrl,
+            title: item.book.title,
+            width: 36,
+            height: 52,
+          ),
           const SizedBox(width: 16),
           Expanded(
             child: Column(

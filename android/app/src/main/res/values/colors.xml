@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same values as KoruColors in lib/core/theme/koru_colors.dart -->
+    <color name="koru_highlight">#FFE16B</color>
+    <color name="koru_paper">#F9F7F0</color>
+</resources>

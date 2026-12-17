@@ -267,7 +267,12 @@ class _ResultTile extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
             child: Row(
               children: [
-                BookThumb(url: result.coverUrl, width: 40, height: 58),
+                BookThumb(
+                  url: result.coverUrl,
+                  title: result.title,
+                  width: 40,
+                  height: 58,
+                ),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(

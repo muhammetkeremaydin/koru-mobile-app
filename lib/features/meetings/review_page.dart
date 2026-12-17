@@ -177,6 +177,7 @@ class _Header extends StatelessWidget {
           children: [
             BookThumb(
               url: book.coverUrl,
+              title: book.title,
               semanticLabel: '${book.title} kapağı',
             ),
             const SizedBox(width: 18),

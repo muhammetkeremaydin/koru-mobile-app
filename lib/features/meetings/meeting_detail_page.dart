@@ -104,9 +104,11 @@ class _DetailContent extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              BookCover(
-                width: 84,
-                height: 124,
+              BookThumb(
+                url: item.book.coverUrl,
+                title: item.book.title,
+                width: 92,
+                height: 136,
                 semanticLabel: '${item.book.title} kapağı',
               ),
               const SizedBox(width: 18),

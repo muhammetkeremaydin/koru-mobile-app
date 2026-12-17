@@ -42,6 +42,11 @@ class LoginPage extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(28, 56, 24, 32),
             children: [
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: KoruMark(size: 72),
+              ),
+              const SizedBox(height: 20),
               Text('Koru', style: text.displayLarge),
               const SizedBox(height: 6),
               Text(

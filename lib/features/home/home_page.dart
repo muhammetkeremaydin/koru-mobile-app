@@ -128,7 +128,13 @@ class _NextMeetingCard extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  BookCover(semanticLabel: '${item.book.title} kapağı'),
+                  BookThumb(
+                    url: item.book.coverUrl,
+                    title: item.book.title,
+                    width: 76,
+                    height: 112,
+                    semanticLabel: '${item.book.title} kapağı',
+                  ),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(

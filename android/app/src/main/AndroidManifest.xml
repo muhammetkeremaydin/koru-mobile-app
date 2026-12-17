@@ -3,7 +3,7 @@
          by themselves; release APKs need it here. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="koru"
+        android:label="Koru"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -8,12 +8,16 @@ class BookThumb extends StatelessWidget {
   const BookThumb({
     super.key,
     this.url,
+    this.title,
     this.width = 52,
     this.height = 76,
     this.semanticLabel,
   });
 
   final String? url;
+
+  /// Picks the cloth colour of the drawn cover and is written on it.
+  final String? title;
   final double width;
   final double height;
 
@@ -25,12 +29,13 @@ class BookThumb extends StatelessWidget {
     final u = url;
     if (u == null) {
       return BookCover(
+        title: title,
         width: width,
         height: height,
         semanticLabel: semanticLabel,
       );
     }
-    final placeholder = BookCover(width: width, height: height);
+    final placeholder = BookCover(title: title, width: width, height: height);
     final image = ClipRRect(
       borderRadius: const BorderRadius.all(Radius.circular(3)),
       child: Image.network(

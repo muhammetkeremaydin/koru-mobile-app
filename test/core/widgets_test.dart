@@ -96,4 +96,18 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('Okuyorum'), findsOneWidget);
   });
+
+  testWidgets('a drawn cover keeps its cloth colour and shows the title',
+      (tester) async {
+    expect(BookCover.clothFor('Dönüşüm'), BookCover.clothFor('Dönüşüm'));
+    await tester.pumpWidget(_wrap(const Row(
+      children: [
+        BookThumb(title: 'Tutunamayanlar', width: 92, height: 136),
+        BookThumb(title: 'Simyacı', width: 36, height: 52),
+      ],
+    )));
+    expect(find.text('Tutunamayanlar', findRichText: true), findsOneWidget);
+    // Too small to read: no title on it.
+    expect(find.text('Simyacı', findRichText: true), findsNothing);
+  });
 }

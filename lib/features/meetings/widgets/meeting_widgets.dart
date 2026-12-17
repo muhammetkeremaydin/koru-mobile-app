@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 
 import '../../../core/format/dates.dart';
 import '../../../core/theme/koru_colors.dart';
@@ -121,7 +122,8 @@ class MeetingRow extends StatelessWidget {
 }
 
 /// The single main action of a planned meeting: "Geliyorum", or the
-/// member's answer with a quiet way to change it.
+/// member's answer with a quiet way to change it. The button turns into
+/// the answer with a short fade and a light tap of haptics.
 class RsvpControl extends StatelessWidget {
   const RsvpControl({super.key, required this.coming, required this.onAnswer});
 
@@ -129,8 +131,28 @@ class RsvpControl extends StatelessWidget {
   final bool? coming;
   final ValueChanged<bool> onAnswer;
 
+  void _answer(bool value) {
+    HapticFeedback.selectionClick();
+    onAnswer(value);
+  }
+
   @override
   Widget build(BuildContext context) {
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOut,
+      alignment: Alignment.topCenter,
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 220),
+        child: KeyedSubtree(
+          key: ValueKey(coming),
+          child: _control(context),
+        ),
+      ),
+    );
+  }
+
+  Widget _control(BuildContext context) {
     final c = KoruColors.of(context);
     final text = Theme.of(context).textTheme;
     if (coming == true) {
@@ -140,7 +162,7 @@ class RsvpControl extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(child: Text('Geliyorsun', style: text.titleSmall)),
           TextButton(
-            onPressed: () => onAnswer(false),
+            onPressed: () => _answer(false),
             child: const Text('Gelemiyorum'),
           ),
         ],
@@ -152,7 +174,7 @@ class RsvpControl extends StatelessWidget {
         KoruPrimaryButton(
           label: 'Geliyorum',
           icon: Icons.check,
-          onPressed: () => onAnswer(true),
+          onPressed: () => _answer(true),
         ),
         if (coming == false)
           Padding(
