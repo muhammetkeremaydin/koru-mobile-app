@@ -235,6 +235,29 @@ class FakeLocalStore implements LocalStore {
       shelfReviews['$uid|$bookId'];
 
   @override
+  Future<List<ShelfItem>> shelf(String uid) async => [
+        for (final r in shelfReviews.values)
+          if (r.accountUid == uid)
+            ShelfItem(book: books[r.input.bookId]!, review: r),
+      ];
+
+  @override
+  Future<List<MeetingHistoryItem>> attendedMeetings(String uid) async => [
+        for (final m in meetings)
+          if (m.status == MeetingStatus.done && rsvps['$uid|${m.id}'] == true)
+            _item(uid, m),
+      ];
+
+  @override
+  Future<ProfileStats> stats(String uid) async => ProfileStats(
+        attended: (await attendedMeetings(uid)).length,
+        booksFinished: (await shelf(uid))
+            .where((i) => i.review.input.status == ReadingStatus.finished)
+            .length,
+        favorites: favoriteKeys.length,
+      );
+
+  @override
   Future<void> addFavorite(String uid, Book book) async {
     books[book.id] = book;
     favoriteKeys.add('$uid|${book.id}');

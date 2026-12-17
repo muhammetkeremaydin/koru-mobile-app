@@ -116,7 +116,8 @@ void main() {
   testWidgets('sign out from the profile returns to login', (tester) async {
     final session = _signedIn();
     await _pumpApp(tester, session: session, location: Routes.profile);
-    await tester.ensureVisible(find.text('Çıkış yap'));
+    await tester.tap(find.byTooltip('Hesap'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Çıkış yap'));
     await tester.pumpAndSettle();
     expect(session.signedIn, isFalse);

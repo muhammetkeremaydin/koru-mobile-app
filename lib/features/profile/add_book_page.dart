@@ -15,8 +15,7 @@ import '../books/widgets/book_search_panel.dart';
 import 'add_book_view_model.dart';
 
 /// 10 · Okuduğum kitabı ekle, full screen over the tabs. Returns the saved
-/// book to Profil with `context.pop(book)`; the shelf itself is drawn in
-/// step 5.
+/// book to Profil with `context.pop(book)`.
 class AddBookPage extends StatelessWidget {
   const AddBookPage({super.key});
 

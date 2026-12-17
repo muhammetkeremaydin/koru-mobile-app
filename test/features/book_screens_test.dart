@@ -129,7 +129,7 @@ void main() {
   group('10 · Okuduğum kitabı ekle', () {
     testWidgets('choose, rate and add to the shelf', (tester) async {
       final store = await _pump(tester, Routes.profile, FakeBookCatalog());
-      await _tapVisible(tester, find.text('Okuduğum kitabı ekle'));
+      await _tapVisible(tester, find.text('Kitap ekle'));
       expect(find.text('KULÜP DIŞI OKUMA'), findsOneWidget);
 
       await _search(tester, 'puslu');
@@ -158,7 +158,7 @@ void main() {
     testWidgets('finished without a rating stays on the form',
         (tester) async {
       final store = await _pump(tester, Routes.profile, FakeBookCatalog());
-      await _tapVisible(tester, find.text('Okuduğum kitabı ekle'));
+      await _tapVisible(tester, find.text('Kitap ekle'));
       await _search(tester, 'puslu');
       await tester.tap(find.byKey(_first));
       await tester.pumpAndSettle();
@@ -171,7 +171,7 @@ void main() {
     testWidgets('Okuyorum asks for the page and hides the finished date',
         (tester) async {
       await _pump(tester, Routes.profile, FakeBookCatalog());
-      await _tapVisible(tester, find.text('Okuduğum kitabı ekle'));
+      await _tapVisible(tester, find.text('Kitap ekle'));
       expect(find.text('Bitirdiğin tarih'), findsOneWidget);
 
       await _tapVisible(tester, find.text('Okuyorum'));

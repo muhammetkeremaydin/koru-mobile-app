@@ -8,6 +8,7 @@ import '../../core/theme/koru_colors.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/local/local_store.dart';
 import '../../data/models/models.dart';
+import '../common/role_label.dart';
 
 /// 02 · Grup seçimi: the clubs of the signed-in account, read from the
 /// phone. A small screen with one read, so a FutureBuilder is enough here
@@ -42,12 +43,6 @@ class _GroupSelectPageState extends State<GroupSelectPage> {
     if (uid == null) return;
     setState(() => _groups = context.read<LocalStore>().groupsOf(uid));
   }
-
-  static String roleLabel(GroupRole role) => switch (role) {
-        GroupRole.owner => 'Kurucu',
-        GroupRole.admin => 'Yönetici',
-        GroupRole.member => 'Üye',
-      };
 
   @override
   Widget build(BuildContext context) {
