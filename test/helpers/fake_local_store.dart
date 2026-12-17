@@ -3,7 +3,7 @@ import 'package:koru/data/models/models.dart';
 
 /// In-memory [LocalStore] for widget tests. Real sqflite calls do not
 /// finish inside the fake clock of testWidgets, these do. Only what the
-/// screens of steps 3 and 4 use is written; any other call fails the test
+/// screens of steps 3 to 5 use is written; any other call fails the test
 /// loudly.
 class FakeLocalStore implements LocalStore {
   FakeLocalStore({DateTime? now}) : now = now ?? DateTime.now() {
@@ -70,6 +70,16 @@ class FakeLocalStore implements LocalStore {
     rsvps['demo-efe|demo-m1'] = true;
     rsvps['demo-efe|demo-m2'] = false;
     meetingRatings['demo-efe|demo-m1'] = 9;
+    meetingReviews['demo-efe|demo-m1'] = MeetingReview(
+      accountUid: 'demo-efe',
+      input: const MeetingReviewInput(
+        meetingId: 'demo-m1',
+        rating: 9,
+        comment: 'Raif Efendi bölümü herkesi susturdu.',
+      ),
+      isDraft: false,
+      updatedAt: this.now,
+    );
     bookRatings['demo-efe|madonna'] = 8;
   }
 
@@ -81,6 +91,9 @@ class FakeLocalStore implements LocalStore {
   final Map<String, bool> rsvps = {};
   final Map<String, int> meetingRatings = {};
   final Map<String, int> bookRatings = {};
+
+  /// Sent and draft meeting reviews, keyed 'uid|meetingId'.
+  final Map<String, MeetingReview> meetingReviews = {};
 
   /// Shelf entries and favorites, keyed 'uid|bookId'.
   final Map<String, BookReview> shelfReviews = {};
@@ -154,6 +167,40 @@ class FakeLocalStore implements LocalStore {
     required bool coming,
   }) async {
     rsvps['$uid|$meetingId'] = coming;
+  }
+
+  @override
+  Future<MeetingReview?> meetingReviewFor(String uid, String meetingId) async =>
+      meetingReviews['$uid|$meetingId'];
+
+  @override
+  Future<bool> saveMeetingDraft(String uid, MeetingReviewInput draft) async {
+    final existing = meetingReviews['$uid|${draft.meetingId}'];
+    if (existing != null && !existing.isDraft) return false;
+    meetingReviews['$uid|${draft.meetingId}'] = MeetingReview(
+      accountUid: uid,
+      input: draft,
+      isDraft: true,
+      updatedAt: now,
+    );
+    return true;
+  }
+
+  @override
+  Future<void> submitMeetingReview(
+    String uid,
+    MeetingReviewInput review,
+  ) async {
+    final problems = review.problems(submitting: true);
+    if (problems.isNotEmpty) throw ArgumentError(problems.join('\n'));
+    final key = '$uid|${review.meetingId}';
+    meetingReviews[key] = MeetingReview(
+      accountUid: uid,
+      input: review,
+      isDraft: false,
+      updatedAt: now,
+    );
+    meetingRatings[key] = review.rating!;
   }
 
   @override

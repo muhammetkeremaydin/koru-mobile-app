@@ -94,7 +94,8 @@ void main() {
     await tester.ensureVisible(find.text('Değerlendirmeni ekle'));
     await tester.tap(find.text('Değerlendirmeni ekle'));
     await tester.pumpAndSettle();
-    expect(find.text('06 · DEĞERLENDİR'), findsOneWidget);
+    expect(find.text('Değerlendir'), findsOneWidget);
+    expect(find.text('Okuma durumu'), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
 
     await tester.pageBack();
