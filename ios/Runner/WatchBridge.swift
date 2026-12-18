@@ -1,6 +1,9 @@
 import Flutter
 import Foundation
 import WatchConnectivity
+import os
+
+private let log = Logger(subsystem: "com.team4.koru", category: "watch")
 
 /// Passes Koru's data between Flutter (channel "koru/watch", see
 /// lib/app/watch/watch_bridge.dart) and the Apple Watch app (ios/KoruWatch).
@@ -40,9 +43,7 @@ final class WatchBridge: NSObject, WCSessionDelegate {
       lastSnapshot = snapshot
       var answer = status()
       answer["sent"] = push(snapshot)
-      #if DEBUG
-      NSLog("KoruWatchBridge publish %@", answer.description)
-      #endif
+      log.notice("phone publish \(answer.description, privacy: .public)")
       result(answer)
     case "status":
       result(status())
@@ -115,6 +116,7 @@ final class WatchBridge: NSObject, WCSessionDelegate {
   }
 
   private func received(_ message: [String: Any], reply: (([String: Any]) -> Void)?) {
+    log.notice("phone received \(String(describing: message["type"]), privacy: .public)")
     DispatchQueue.main.async {
       if message["type"] as? String == "hello" {
         if let snapshot = self.lastSnapshot {
@@ -169,6 +171,7 @@ final class WatchBridge: NSObject, WCSessionDelegate {
 
   private func stateChanged() {
     DispatchQueue.main.async {
+      log.notice("phone state \(self.status().description, privacy: .public)")
       // A watch that just installed Koru gets the latest data.
       if let snapshot = self.lastSnapshot {
         _ = self.push(snapshot)

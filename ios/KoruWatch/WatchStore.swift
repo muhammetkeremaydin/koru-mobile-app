@@ -1,6 +1,9 @@
 import Foundation
 import WatchConnectivity
 import WatchKit
+import os
+
+private let log = Logger(subsystem: "com.team4.koru", category: "watch")
 
 /// The watch side of the bridge. Keeps the last snapshot from the iPhone
 /// (also on disk, so the app opens with data while the phone is away) and
@@ -37,9 +40,7 @@ final class WatchStore: NSObject, ObservableObject, WCSessionDelegate {
   // MARK: Receiving
 
   private func apply(_ map: [String: Any]) {
-    #if DEBUG
-    NSLog("KoruWatch got snapshot: %@", String(describing: map["state"]))
-    #endif
+    log.notice("watch got snapshot \(String(describing: map["state"]), privacy: .public)")
     guard let new = Snapshot(map) else { return }
     DispatchQueue.main.async {
       // Context and message can arrive in any order; keep the newer one.
@@ -51,19 +52,20 @@ final class WatchStore: NSObject, ObservableObject, WCSessionDelegate {
 
   /// Asks the phone for the latest data when the app opens.
   func hello() {
+    log.notice("watch hello reachable \(WCSession.default.isReachable)")
     guard !demo, WCSession.default.activationState == .activated,
           WCSession.default.isReachable
     else { return }
     WCSession.default.sendMessage(["type": "hello"], replyHandler: { reply in
       if let map = reply["snapshot"] as? [String: Any] { self.apply(map) }
-    }, errorHandler: nil)
+    }, errorHandler: { error in
+      log.notice("watch hello failed \(error.localizedDescription, privacy: .public)")
+    })
   }
 
   func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState,
                error: Error?) {
-    #if DEBUG
-    NSLog("KoruWatch session state=%d reachable=%d", activationState.rawValue, session.isReachable ? 1 : 0)
-    #endif
+    log.notice("watch activated \(activationState.rawValue) reachable \(session.isReachable) error \(String(describing: error), privacy: .public)")
     let context = session.receivedApplicationContext
     if !context.isEmpty { apply(context) }
     DispatchQueue.main.async { self.reachable = session.isReachable }
@@ -79,6 +81,7 @@ final class WatchStore: NSObject, ObservableObject, WCSessionDelegate {
   }
 
   func sessionReachabilityDidChange(_ session: WCSession) {
+    log.notice("watch reachable \(session.isReachable)")
     DispatchQueue.main.async { self.reachable = session.isReachable }
     if session.isReachable { hello() }
   }

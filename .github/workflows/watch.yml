@@ -100,6 +100,7 @@ jobs:
           xcrun simctl launch "$WATCH" com.team4.koru.watchkitapp
           sleep 8
           xcrun simctl launch "$PHONE" com.team4.koru
+          # Flutter's debug build waits for the tool on first start only.
           sleep 25
           xcrun simctl terminate "$WATCH" com.team4.koru.watchkitapp || true
           xcrun simctl terminate "$PHONE" com.team4.koru || true
@@ -110,10 +111,11 @@ jobs:
           xcrun simctl io "$PHONE" screenshot shots/phone.png
           xcrun simctl io "$WATCH" screenshot shots/watch-linked.png
           xcrun simctl spawn "$PHONE" log show --last 3m --style compact \
-            --predicate 'eventMessage CONTAINS "KoruWatch"' > shots/phone-log.txt || true
+            --predicate 'subsystem == "com.team4.koru" OR (process == "Runner" AND eventMessage CONTAINS[c] "watch")' > shots/phone-log.txt || true
           xcrun simctl spawn "$WATCH" log show --last 3m --style compact \
-            --predicate 'eventMessage CONTAINS "KoruWatch"' > shots/watch-log.txt || true
-          tail -20 shots/phone-log.txt shots/watch-log.txt
+            --predicate 'subsystem == "com.team4.koru" OR (process == "KoruWatch" AND eventMessage CONTAINS[c] "session")' > shots/watch-log.txt || true
+          tail -30 shots/phone-log.txt shots/watch-log.txt
+          xcrun simctl listapps "$WATCH" | grep -A3 -i koru || true
 
       - name: Keep the screenshots on this test branch
         if: always()
