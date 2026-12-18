@@ -29,8 +29,36 @@ jobs:
           flutter analyze
           flutter test
 
+      - name: Pick a paired iPhone + Apple Watch simulator
+        run: |
+          xcrun simctl list pairs
+          python3 - <<'PY' > sims.env
+          import json, subprocess
+          pairs = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "pairs", "available", "-j"]))["pairs"]
+          if pairs:
+              pid, p = sorted(pairs.items())[-1]
+              print(f"PAIR={pid}\nPHONE={p['phone']['udid']}\nWATCH={p['watch']['udid']}")
+          else:
+              devs = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))["devices"]
+              phones = [d for k, v in devs.items() if "iOS" in k for d in v if d["name"].startswith("iPhone")]
+              watches = [d for k, v in devs.items() if "watchOS" in k for d in v]
+              phone, watch = phones[-1]["udid"], watches[-1]["udid"]
+              pid = subprocess.check_output(["xcrun", "simctl", "pair", watch, phone]).decode().strip()
+              print(f"PAIR={pid}\nPHONE={phone}\nWATCH={watch}")
+          PY
+          cat sims.env
+          cat sims.env >> "$GITHUB_ENV"
+          . ./sims.env
+          xcrun simctl pair_activate "$PAIR" || true
+          xcrun simctl boot "$PHONE" || true
+          xcrun simctl boot "$WATCH" || true
+          xcrun simctl bootstatus "$PHONE" -b
+          xcrun simctl bootstatus "$WATCH" -b
+
       - name: Build the iPhone app (with the watch app inside)
-        run: flutter build ios --simulator --debug
+        run: |
+          flutter build ios --simulator --debug -d "$PHONE"
+          ls build/ios/iphonesimulator/Runner.app/Watch/KoruWatch.app
 
       - name: Build the watch app on its own
         run: |
@@ -45,31 +73,28 @@ jobs:
 
       - name: Watch screenshots (demo data)
         run: |
-          UDID=$(xcrun simctl list devices available -j | python3 -c '
-          import json,sys
-          d=json.load(sys.stdin)["devices"]
-          w=[x for k,v in d.items() if "watchOS" in k for x in v if "Series" in x["name"] or "Ultra" in x["name"]]
-          w.sort(key=lambda x: ("Ultra" in x["name"], x["name"]))
-          print(w[-1]["udid"] if w else "")')
-          test -n "$UDID"
-          xcrun simctl boot "$UDID" || true
-          xcrun simctl bootstatus "$UDID" -b
           APP=build/watch/Build/Products/Debug-watchsimulator/KoruWatch.app
-          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl install "$WATCH" "$APP"
           mkdir -p shots
           for PAGE in -1 0 1 2; do
-            xcrun simctl terminate "$UDID" com.team4.koru.watchkitapp || true
-            xcrun simctl launch "$UDID" com.team4.koru.watchkitapp -demo YES -page "$PAGE"
+            xcrun simctl terminate "$WATCH" com.team4.koru.watchkitapp || true
+            xcrun simctl launch "$WATCH" com.team4.koru.watchkitapp -demo YES -page "$PAGE"
             sleep 6
-            xcrun simctl io "$UDID" screenshot "shots/page$PAGE.png"
+            xcrun simctl io "$WATCH" screenshot "shots/watch-demo-page$PAGE.png"
           done
-          # Without the demo flag and without a phone: the setup screen.
-          xcrun simctl uninstall "$UDID" com.team4.koru.watchkitapp
-          xcrun simctl install "$UDID" "$APP"
-          xcrun simctl launch "$UDID" com.team4.koru.watchkitapp
-          sleep 6
-          xcrun simctl io "$UDID" screenshot shots/setup.png
-          xcrun simctl list devices | grep -i "$UDID"
+          xcrun simctl terminate "$WATCH" com.team4.koru.watchkitapp || true
+          xcrun simctl uninstall "$WATCH" com.team4.koru.watchkitapp
+
+      - name: iPhone and watch talking (no demo data)
+        run: |
+          xcrun simctl install "$PHONE" build/ios/iphonesimulator/Runner.app
+          xcrun simctl install "$WATCH" build/ios/iphonesimulator/Runner.app/Watch/KoruWatch.app
+          xcrun simctl launch "$PHONE" com.team4.koru
+          sleep 25
+          xcrun simctl launch "$WATCH" com.team4.koru.watchkitapp
+          sleep 20
+          xcrun simctl io "$PHONE" screenshot shots/phone.png
+          xcrun simctl io "$WATCH" screenshot shots/watch-linked.png
 
       - uses: actions/upload-artifact@v4
         if: always()
