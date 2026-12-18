@@ -52,8 +52,9 @@ final class WatchStore: NSObject, ObservableObject, WCSessionDelegate {
 
   /// Asks the phone for the latest data when the app opens.
   func hello() {
+    guard !demo else { return }
     log.notice("watch hello reachable \(WCSession.default.isReachable)")
-    guard !demo, WCSession.default.activationState == .activated,
+    guard WCSession.default.activationState == .activated,
           WCSession.default.isReachable
     else { return }
     WCSession.default.sendMessage(["type": "hello"], replyHandler: { reply in
@@ -65,7 +66,7 @@ final class WatchStore: NSObject, ObservableObject, WCSessionDelegate {
 
   func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState,
                error: Error?) {
-    log.notice("watch activated \(activationState.rawValue) reachable \(session.isReachable) error \(String(describing: error), privacy: .public)")
+    log.notice("watch activated \(activationState.rawValue) reachable \(session.isReachable) companion \(session.isCompanionAppInstalled) error \(String(describing: error), privacy: .public)")
     let context = session.receivedApplicationContext
     if !context.isEmpty { apply(context) }
     DispatchQueue.main.async { self.reachable = session.isReachable }
