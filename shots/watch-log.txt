@@ -1,141 +1,86 @@
 Timestamp               Ty Process[PID:TID]
-2026-12-18 16:48:13.533 Df appconduitd[4653:14523] (MobileSystemServices) 0x16b863000 _FetchLocalizedKeys: Failed to create CFBundle for /Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/0465ABB9-CDCA-4B6F-B021-47AAE29A95B2/KoruWatch.app
-2026-12-18 16:48:13.639 Df runningboardd[4405:14ba4] [com.apple.runningboard:job_oversize] 'app<com.team4.koru.watchkitapp((null))>' Constructed job description:
-<dictionary: 0x1056e2dc0> { count = 19, transaction: 0, voucher = 0x0, contents =
-	"ProcessType" => <string: 0x1056d10b0> { string cache = 0x0, length = 3, contents = "App" }
-	"EnableTransactions" => <bool: 0x1e10c8fd0>: false
-	"_ManagedBy" => <string: 0x1056d06c0> { string cache = 0x0, length = 22, contents = "com.apple.runningboard" }
-	"RootedSimulatorPath" => <bool: 0x1e10c8fb0>: true
-	"CFBundleIdentifier" => <string: 0x1056d3390> { string cache = 0x0, length = 26, contents = "com.team4.koru.watchkitapp" }
-	"_ResourceCoalition" => <string: 0x1056d23d0> { string cache = 0x0, length = 39, contents = "app<com.team4.koru.watchkitapp((null))>" }
-	"ThrottleInterval" => <int64: 0x83cd52c139d30b27>: 2147483647
-	"MachServices" => <dictionary: 0x1056e02a0> { count = 0, transaction: 0, voucher = 0x0, contents =
-	}
-	"EnablePressuredExit" => <bool: 0x1e10c8fd0>: false
-	"InitialTaskRole" => <int64: 0x83cd52c2c62cf4d7>: 1
-	"UserName" => <string: 0x1056d2640> { string cache = 0x0, length = 6, contents = "mobile" }
-	"EnvironmentVariables" => <dictionary: 0x1056e3660> { count = 3, transaction: 0, voucher = 0x0, contents =
-		"TMPDIR" => <string: 0x1056d2670> { string cache = 0x0, length = 164, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Data/Application/D58AFC98-C11F-4A80-B816-BD68BC2A0EA6/tmp" }
-		"HOME" => <string: 0x1056d0660> { string cache = 0x0, length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Data/Application/D58AFC98-C11F-4A80-B816-BD68BC2A0EA6" }
-		"CFFIXED_USER_HOME" => <string: 0x1056d1920> { string cache = 0x0, length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Data/Application/D58AFC98-C11F-4A80-B816-BD68BC2A0EA6" }
-	}
-	"_AdditionalProperties" => <dictionary: 0x1056e16e0> { count = 1, transaction: 0, voucher = 0x0, contents =
-		"RunningBoard" => <dictionary: 0x1056e26a0> { count = 5, transaction: 0, voucher = 0x0, contents =
-			"TMPDIR" => <string: 0x1056d3180> { string cache = 0x0, length = 164, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Data/Application/D58AFC98-C11F-4A80-B816-BD68BC2A0EA6/tmp" }
-			"Managed" => <bool: 0x1e10c8fb0>: true
-			"HOME" => <string: 0x1056d2880> { string cache = 0x0, length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Data/Application/D58AFC98-C11F-4A80-B816-BD68BC2A0EA6" }
-			"RunningBoardLaunchedIdentity" => <dictionary: 0x1056e3f60> { count = 2, transaction: 0, voucher = 0x0, contents =
-				"TYPE" => <int64: 0x83cd52c2c62cf4cf>: 2
-				"EAI" => <string: 0x1056d3360> { string cache = 0x0, length = 26, contents = "com.team4.koru.watchkitapp" }
-			}
-			"RunningBoardLaunched" => <bool: 0x1e10c8fb0>: true
-		}
-	}
-	"ExitTimeOut" => <int64: 0x83cd52c2c62cf4d7>: 1
-	"Label" => <string: 0x1056d2cd0> { string cache = 0x0, length = 60, contents = "UIKitApplication:com.team4.koru.watchkitapp[574c][rb-legacy]" }
-	"MaterializeDatalessFiles" => <bool: 0x1e10c8fb0>: true
-	"_LaunchType" => <int64: 0x83cd52c2c62cf4c7>: 3
-	"ProgramArguments" => <array: 0x1056d36c0> { count = 1, capacity = 8, contents =
-		0: <string: 0x1056d3c90> { string cache = 0x0, length = 186, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/59715374-7B85-4103-8B56-4329567AE56A/KoruWatch.app/KoruWatch" }
-	}
-	"Program" => <string: 0x1056d2eb0> { string cache = 0x0, length = 186, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/59715374-7B85-4103-8B56-4329567AE56A/KoruWatch.app/KoruWatch" }
-}
-2026-12-18 16:48:14.013 Df launchd_sim[4336:14bcc] [system/UIKitApplication:com.team4.koru.watchkitapp[574c][rb-legacy] [30699]:] Successfully spawned KoruWatch[30699] because launch job demand
-2026-12-18 16:48:14.061 Df CoreSimulatorBridge[4437:17517] [com.apple.FrontBoard:Common] [FBSSystemService][0x69c9] Request successful: <BSProcessHandle: 0x1039acd50; KoruWatch:30699; valid: YES>
-2026-12-18 16:48:14.151 Df Carousel[4399:17550] [com.apple.Carousel:prelaunch] adding freezer candidate with proc_name(KoruWatch)
-2026-12-18 16:48:15.538 Df backboardd[4425:14b74] [com.apple.iohid:default] Connection added: IOHIDEventSystemConnection uuid:7BB678F3-D786-408A-900C-46586F8A0F1F pid:30699 process:KoruWatch type:Passive entitlements:0x0 caller:BackBoardServices: ___getHIDEventSystemClient_block_invoke + 276 attributes:{
-    HighFrequency = 0;
-    bundleID = "com.team4.koru.watchkitapp";
-    pid = 30699;
-} state:0x0 events:0 mask:0x0 dropped:0 dropStatus:0 droppedMask:0x0 lastDroppedTime:NONE
-2026-12-18 16:48:15.542 Df backboardd[4425:14b74] [com.apple.BackBoard:HID] Adding client connection: <BKHIDClientConnection: 0x1047839e0; IOHIDEventSystemConnectionRef: 0x105181db0; vpid: 30699(vF38E); taskPort: 0xE28F; bundleID: com.team4.koru.watchkitapp> for client: IOHIDEventSystemConnection uuid:7BB678F3-D786-408A-900C-46586F8A0F1F pid:30699 process:KoruWatch type:Passive entitlements:0x0 caller:BackBoardServices: ___getHIDEventSystemClient_block_invoke + 276 attributes:{
-    HighFrequency = 0;
-    bundleID = "com.team4.koru.watchkitapp";
-    pid = 30699;
-} state:0x0 events:0 mask:0x0 dropped:0 dropStatus:0 droppedMask:0x0 lastDroppedTime:NONE
-2026-12-18 16:48:15.726 Df KoruWatch[30699:178a4] [com.apple.watchkit:default] setMainExtensionAndApplicationBundles:24: extensionBundle: /Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/59715374-7B85-4103-8B56-4329567AE56A/KoruWatch.app, appBundle /Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/59715374-7B85-4103-8B56-4329567AE56A/KoruWatch.app
-2026-12-18 16:48:15.726 Df KoruWatch[30699:178a4] [com.apple.watchkit:extension_loading] +[SPRemoteInterface startRemoteInterfaceWithBundle:]:308: startRemoteInterfaceWithBundle:NSBundle </Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/59715374-7B85-4103-8B56-4329567AE56A/KoruWatch.app> (loaded)
-2026-12-18 16:48:16.426 Df KoruWatch[30699:178d8] (Foundation) KoruWatch session state=2 reachable=0
-2026-12-18 16:49:19.555 Df backboardd[4425:1909c] [com.apple.iohid:default] Connection removed: IOHIDEventSystemConnection uuid:7BB678F3-D786-408A-900C-46586F8A0F1F pid:30699 process:KoruWatch type:Passive entitlements:0x0 caller:BackBoardServices: ___getHIDEventSystemClient_block_invoke + 276 attributes:{
-    HighFrequency = 0;
-    bundleID = "com.team4.koru.watchkitapp";
-    pid = 30699;
-} state:0x1 events:0 mask:0x0 dropped:0 dropStatus:0 droppedMask:0x0 lastDroppedTime:NONE
-2026-12-18 16:49:19.556 Df backboardd[4425:1909c] [com.apple.BackBoard:HID] Removing client connection <BKHIDClientConnection: 0x1047839e0; IOHIDEventSystemConnectionRef: 0x105181db0; vpid: 30699(vF38E); taskPort: 0xE28F; bundleID: com.team4.koru.watchkitapp> for client: IOHIDEventSystemConnection uuid:7BB678F3-D786-408A-900C-46586F8A0F1F pid:30699 process:KoruWatch type:Passive entitlements:0x0 caller:BackBoardServices: ___getHIDEventSystemClient_block_invoke + 276 attributes:{
-    HighFrequency = 0;
-    bundleID = "com.team4.koru.watchkitapp";
-    pid = 30699;
-} state:0x1 events:0 mask:0x0 dropped:0 dropStatus:0 droppedMask:0x0 lastDroppedTime:NONE source:HID
-2026-12-18 16:49:46.550 Df SafetyMonitorSuggestionWidgetExtension[4867:19eaa] [com.apple.launchservices:appinstallation] Received applicationsDidInstall:(
-    "<LSApplicationProxy: 0x109829bc0> com.team4.koru.watchkitapp file:///Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/59715374-7B85-4103-8B56-4329567AE56A/KoruWatch.app/ <com.team4.koru.watchkitapp <installed >:0>"
-)
-2026-12-18 16:49:57.720 Df SafetyMonitorSuggestionWidgetExtension[4867:14a65] [com.apple.launchservices:appinstallation] LaunchServices observer: Will uninstall (
-    "<LSApplicationProxy: 0x109829ec0> com.team4.koru.watchkitapp file:///Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/0465ABB9-CDCA-4B6F-B021-47AAE29A95B2/KoruWatch.app/ <com.team4.koru.watchkitapp <installed >:0>"
-)
-2026-12-18 16:49:57.721 Df SafetyMonitorSuggestionWidgetExtension[4867:14a65] [com.apple.launchservices:appinstallation] LaunchServices observer: Uninstalled (
-    "<LSApplicationProxy: 0x109829680> com.team4.koru.watchkitapp file:///Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/0465ABB9-CDCA-4B6F-B021-47AAE29A95B2/KoruWatch.app/ <com.team4.koru.watchkitapp <installed >:0>"
-)
-2026-12-18 16:49:58.369 Df SafetyMonitorSuggestionWidgetExtension[4867:14a65] [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
-    "<LSApplicationProxy: 0x109829200> com.team4.koru.watchkitapp file:///Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/AB612723-7C02-4977-8D59-14A563421146/KoruWatch.app/ <com.team4.koru.watchkitapp <placeholder >:1>"
-)
-2026-12-18 16:49:58.369 Df SafetyMonitorSuggestionWidgetExtension[4867:14a65] [com.apple.launchservices:appinstallation] LaunchServices observer: InstallsStarted (
-    "<LSApplicationProxy: 0x109829f80> com.team4.koru.watchkitapp file:///Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/AB612723-7C02-4977-8D59-14A563421146/KoruWatch.app/ <com.team4.koru.watchkitapp <placeholder >:1>"
-)
-2026-12-18 16:50:09.134 Df SafetyMonitorSuggestionWidgetExtension[4867:14a65] [com.apple.appinstallation:TransactionLog] com.team4.koru.watchkitapp/Unknown Persona:5:8:3:1:applicationsDidInstall <LSApplicationProxy: 0x10982a4c0> com.team4.koru.watchkitapp file:///Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/59715374-7B85-4103-8B56-4329567AE56A/KoruWatch.app/ <com.team4.koru.watchkitapp <installed >:0>
-2026-12-18 16:50:11.868 Df runningboardd[4405:15478] [com.apple.runningboard:job_oversize] 'app<com.team4.koru.watchkitapp((null))>' Constructed job description:
-<dictionary: 0x1056e2280> { count = 19, transaction: 0, voucher = 0x0, contents =
-	"ProcessType" => <string: 0x1054e1410> { string cache = 0x0, length = 3, contents = "App" }
-	"EnableTransactions" => <bool: 0x1e10c8fd0>: false
-	"_ManagedBy" => <string: 0x1054e3a80> { string cache = 0x0, length = 22, contents = "com.apple.runningboard" }
-	"RootedSimulatorPath" => <bool: 0x1e10c8fb0>: true
-	"CFBundleIdentifier" => <string: 0x1054e3120> { string cache = 0x0, length = 26, contents = "com.team4.koru.watchkitapp" }
-	"_ResourceCoalition" => <string: 0x1054e3fc0> { string cache = 0x0, length = 39, contents = "app<com.team4.koru.watchkitapp((null))>" }
-	"ThrottleInterval" => <int64: 0x83cd52c139d30b27>: 2147483647
-	"MachServices" => <dictionary: 0x1056e1980> { count = 0, transaction: 0, voucher = 0x0, contents =
-	}
-	"EnablePressuredExit" => <bool: 0x1e10c8fd0>: false
-	"InitialTaskRole" => <int64: 0x83cd52c2c62cf4d7>: 1
-	"UserName" => <string: 0x1054e1860> { string cache = 0x0, length = 6, contents = "mobile" }
-	"EnvironmentVariables" => <dictionary: 0x1056e1c80> { count = 3, transaction: 0, voucher = 0x0, contents =
-		"TMPDIR" => <string: 0x1054e0bd0> { string cache = 0x0, length = 164, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Data/Application/D58AFC98-C11F-4A80-B816-BD68BC2A0EA6/tmp" }
-		"HOME" => <string: 0x1054e2af0> { string cache = 0x0, length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Data/Application/D58AFC98-C11F-4A80-B816-BD68BC2A0EA6" }
-		"CFFIXED_USER_HOME" => <string: 0x1054e3f00> { string cache = 0x0, length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Data/Application/D58AFC98-C11F-4A80-B816-BD68BC2A0EA6" }
-	}
-	"_AdditionalProperties" => <dictionary: 0x1056e0a20> { count = 1, transaction: 0, voucher = 0x0, contents =
-		"RunningBoard" => <dictionary: 0x1056e1a40> { count = 5, transaction: 0, voucher = 0x0, contents =
-			"TMPDIR" => <string: 0x1054e3240> { string cache = 0x0, length = 164, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Data/Application/D58AFC98-C11F-4A80-B816-BD68BC2A0EA6/tmp" }
-			"Managed" => <bool: 0x1e10c8fb0>: true
-			"HOME" => <string: 0x1054e1d40> { string cache = 0x0, length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Data/Application/D58AFC98-C11F-4A80-B816-BD68BC2A0EA6" }
-			"RunningBoardLaunchedIdentity" => <dictionary: 0x1056e0c00> { count = 2, transaction: 0, voucher = 0x0, contents =
-				"TYPE" => <int64: 0x83cd52c2c62cf4cf>: 2
-				"EAI" => <string: 0x1054e3420> { string cache = 0x0, length = 26, contents = "com.team4.koru.watchkitapp" }
-			}
-			"RunningBoardLaunched" => <bool: 0x1e10c8fb0>: true
-		}
-	}
-	"ExitTimeOut" => <int64: 0x83cd52c2c62cf4d7>: 1
-	"Label" => <string: 0x1054e2040> { string cache = 0x0, length = 60, contents = "UIKitApplication:com.team4.koru.watchkitapp[983f][rb-legacy]" }
-	"MaterializeDatalessFiles" => <bool: 0x1e10c8fb0>: true
-	"_LaunchType" => <int64: 0x83cd52c2c62cf4c7>: 3
-	"ProgramArguments" => <array: 0x1054e2070> { count = 1, capacity = 8, contents =
-		0: <string: 0x1054e1620> { string cache = 0x0, length = 186, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/59715374-7B85-4103-8B56-4329567AE56A/KoruWatch.app/KoruWatch" }
-	}
-	"Program" => <string: 0x1054e2ac0> { string cache = 0x0, length = 186, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/59715374-7B85-4103-8B56-4329567AE56A/KoruWatch.app/KoruWatch" }
-}
-2026-12-18 16:50:12.003 Df launchd_sim[4336:1a859] [system/UIKitApplication:com.team4.koru.watchkitapp[983f][rb-legacy] [36159]:] Successfully spawned KoruWatch[36159] because launch job demand
-2026-12-18 16:50:12.084 Df CoreSimulatorBridge[4437:190ab] [com.apple.FrontBoard:Common] [FBSSystemService][0xe0e9] Request successful: <BSProcessHandle: 0x1039acc60; KoruWatch:36159; valid: YES>
-2026-12-18 16:50:12.199 Df Carousel[4399:1adf9] [com.apple.Carousel:prelaunch] adding freezer candidate with proc_name(KoruWatch)
-2026-12-18 16:50:12.475 Df backboardd[4425:1ae04] [com.apple.iohid:default] Connection added: IOHIDEventSystemConnection uuid:17C5E1BD-DC7C-4EC4-BFA3-74F4170E5123 pid:36159 process:KoruWatch type:Passive entitlements:0x0 caller:BackBoardServices: ___getHIDEventSystemClient_block_invoke + 276 attributes:{
-    HighFrequency = 0;
-    bundleID = "com.team4.koru.watchkitapp";
-    pid = 36159;
-} state:0x0 events:0 mask:0x0 dropped:0 dropStatus:0 droppedMask:0x0 lastDroppedTime:NONE
-2026-12-18 16:50:12.479 Df backboardd[4425:1ae04] [com.apple.BackBoard:HID] Adding client connection: <BKHIDClientConnection: 0x10508a7d0; IOHIDEventSystemConnectionRef: 0x10478aaa0; vpid: 36159(v11E31); taskPort: 0xD153; bundleID: com.team4.koru.watchkitapp> for client: IOHIDEventSystemConnection uuid:17C5E1BD-DC7C-4EC4-BFA3-74F4170E5123 pid:36159 process:KoruWatch type:Passive entitlements:0x0 caller:BackBoardServices: ___getHIDEventSystemClient_block_invoke + 276 attributes:{
-    HighFrequency = 0;
-    bundleID = "com.team4.koru.watchkitapp";
-    pid = 36159;
-} state:0x0 events:0 mask:0x0 dropped:0 dropStatus:0 droppedMask:0x0 lastDroppedTime:NONE
-2026-12-18 16:50:12.612 Df KoruWatch[36159:1adf7] [com.apple.watchkit:default] setMainExtensionAndApplicationBundles:24: extensionBundle: /Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/59715374-7B85-4103-8B56-4329567AE56A/KoruWatch.app, appBundle /Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/59715374-7B85-4103-8B56-4329567AE56A/KoruWatch.app
-2026-12-18 16:50:12.612 Df KoruWatch[36159:1adf7] [com.apple.watchkit:extension_loading] +[SPRemoteInterface startRemoteInterfaceWithBundle:]:308: startRemoteInterfaceWithBundle:NSBundle </Users/runner/Library/Developer/CoreSimulator/Devices/E94B261F-0F5A-43F4-ABAE-E12748027BCF/data/Containers/Bundle/Application/59715374-7B85-4103-8B56-4329567AE56A/KoruWatch.app> (loaded)
-2026-12-18 16:50:12.753 Df KoruWatch[36159:1ae40] (Foundation) KoruWatch session state=2 reachable=0
-2026-12-18 16:50:57.197 Df log[38580:0] [com.apple.log:] log run noninteractively, parent: 4336 (launchd_sim), args: 'log' 'show' '--last' '3m' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "KoruWatch"'
+2026-12-18 17:29:22.483 Df KoruWatch[29091:15cbd] [com.apple.xpc:session] [0x10194a580] Session created.
+2026-12-18 17:29:22.483 Df KoruWatch[29091:15cbd] [com.apple.xpc:session] [0x10194a580] Session created from connection [0x101845cc0]
+2026-12-18 17:29:22.483 Df KoruWatch[29091:15cbd] [com.apple.xpc:session] [0x10194a580] Session activated
+2026-12-18 17:29:22.739 Df KoruWatch[29091:15c93] [com.apple.wcd:WC] -[WCSession _init] WCSession initialized
+2026-12-18 17:29:22.739 E  KoruWatch[29091:15c93] [com.apple.wcd:WC] WCSession has not been activated
+2026-12-18 17:29:22.739 Df KoruWatch[29091:15c93] [com.team4.koru:watch] watch hello reachable false
+2026-12-18 17:29:23.102 Df KoruWatch[29091:15c93] [com.apple.UIKit:UIBacklightEnvironment] Non-animated transitionTraitsInUpdate about to call _componentDidUpdateTraitOverrides on <UIWindowScene: 0x101b66200; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: com.team4.koru.watchkitapp; activationState: UISceneActivationStateForegroundActive>
+2026-12-18 17:29:33.103 Df KoruWatch[29270:16018] [com.apple.xpc:session] [0x101b74dc0] Session created.
+2026-12-18 17:29:33.103 Df KoruWatch[29270:16018] [com.apple.xpc:session] [0x101b74dc0] Session created from connection [0x101845f40]
+2026-12-18 17:29:33.103 Df KoruWatch[29270:16018] [com.apple.xpc:session] [0x101b74dc0] Session activated
+2026-12-18 17:29:33.373 Df KoruWatch[29270:16009] [com.apple.wcd:WC] -[WCSession _init] WCSession initialized
+2026-12-18 17:29:33.373 E  KoruWatch[29270:16009] [com.apple.wcd:WC] WCSession has not been activated
+2026-12-18 17:29:33.373 Df KoruWatch[29270:16009] [com.team4.koru:watch] watch hello reachable false
+2026-12-18 17:30:12.768 Df KoruWatch[31773:179b1] [com.apple.watchkit:default] -[SPApplicationDelegate application:configurationForConnectingSceneSession:options:]:1511: connectingSceneSession.role=UIWindowSceneSessionRoleApplication, connectingSceneSession.persistentIdentifier=com.team4.koru.watchkitapp
+2026-12-18 17:30:12.768 Df KoruWatch[31773:179b1] [com.apple.watchkit:default] -[SPApplicationDelegate application:configurationForConnectingSceneSession:options:]:1516: Returning configuration.delegateClass=SPApplicationSceneDelegate
+2026-12-18 17:30:12.768 Df KoruWatch[31773:179b1] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e5ffc0b0>
+2026-12-18 17:30:12.768 Df KoruWatch[31773:179b1] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x101993a40>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1069 (elapsed = 0).
+2026-12-18 17:30:12.788 Df KoruWatch[31773:179b1] [com.apple.wcd:WC] -[WCSession _init] WCSession initialized
+2026-12-18 17:30:12.788 Df KoruWatch[31773:179b1] [com.apple.wcd:WC] -[WCSession setDelegate:] delegateSupportsAsyncActivate: YES, delegateSupportsActiveDeviceSwitch: NO
+2026-12-18 17:30:12.788 A  KoruWatch[31773:179b1] (WatchConnectivity) activateSession
+2026-12-18 17:30:12.788 Df KoruWatch[31773:179b1] [com.apple.wcd:WC] -[WCSession activateSession]_block_invoke
+2026-12-18 17:30:12.788 Df KoruWatch[31773:179b1] [com.apple.wcd:WC] -[WCSession activateSession]_block_invoke informing daemon ready for session state
+2026-12-18 17:30:12.868 Df KoruWatch[31773:17a03] [com.apple.xpc:session] [0x101bdd1d0] Session created.
+2026-12-18 17:30:12.868 Df KoruWatch[31773:17a03] [com.apple.xpc:session] [0x101bdd1d0] Session created from connection [0x101844780]
+2026-12-18 17:30:12.868 Df KoruWatch[31773:17a03] [com.apple.xpc:session] [0x101bdd1d0] Session activated
+2026-12-18 17:30:12.910 Df KoruWatch[31773:17a03] [com.apple.wcd:WC] -[WCSession handleSessionStateChanged:]_block_invoke <WCSessionState: 0x101bfe280, reachable: NO, paired: YES, iOSDeviceNeedsFirstUnlock: YES, pairingID: 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F, pairedDevicesPairingIDs: (null), appInstallationID: (null), standalone: NO, companionAppInstalled: YES>
+2026-12-18 17:30:12.910 Df KoruWatch[31773:17a08] [com.apple.wcd:WC] -[WCSession handleApplicationContextWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:30:12.910 Df KoruWatch[31773:17a03] [com.apple.wcd:WC] -[WCSession onqueue_completeSwitchTask:withSessionState:] <WCActiveDeviceSwitchTask: 0x101ba6320, clientReadyForSessionState: YES, taskState: ActivationRequested>
+2026-12-18 17:30:12.910 Df KoruWatch[31773:17a03] [com.apple.wcd:WC] -[WCSession onDelegateQueueIfTriggeringKVO_updateSessionState:triggerKVO:] <WCSessionState: 0x101bfe280, reachable: NO, paired: YES, iOSDeviceNeedsFirstUnlock: YES, pairingID: 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F, pairedDevicesPairingIDs: (null), appInstallationID: (null), standalone: NO, companionAppInstalled: YES>, triggerKVO: NO
+2026-12-18 17:30:12.910 Df KoruWatch[31773:17a03] [com.apple.wcd:WC] -[WCSession updatePairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:30:12.910 Df KoruWatch[31773:17a03] [com.apple.wcd:WC] -[WCSession handleSessionStateChanged:]_block_invoke <WCSessionState: 0x101bfe3d0, reachable: NO, paired: YES, iOSDeviceNeedsFirstUnlock: YES, pairingID: 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F, pairedDevicesPairingIDs: (null), appInstallationID: (null), standalone: NO, companionAppInstalled: YES>
+2026-12-18 17:30:12.910 Df KoruWatch[31773:17a03] [com.apple.wcd:WC] -[WCSession onqueue_loadPersistedContent] loading persisted content
+2026-12-18 17:30:12.910 Df KoruWatch[31773:17a03] [com.apple.wcd:WC] -[WCSession onqueue_loadFileTransferProgress] for number of file transfers 0
+2026-12-18 17:30:12.911 Df KoruWatch[31773:17a08] [com.apple.wcd:WC] -[WCSession handleUserInfoResultWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:30:12.911 Df KoruWatch[31773:17a08] [com.apple.wcd:WC] -[WCSession handleIncomingUserInfoWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:30:12.911 Df KoruWatch[31773:17a08] [com.apple.wcd:WC] -[WCSession handleFileResultWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:30:12.911 Df KoruWatch[31773:17a08] [com.apple.wcd:WC] -[WCSession handleIncomingFileWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:30:12.945 Df KoruWatch[31773:17a03] [com.apple.wcd:WC] -[WCSession onqueue_completeSwitchTask:withSessionState:]_block_invoke_2 hasContentPending: YES
+2026-12-18 17:30:12.952 Df KoruWatch[31773:17a03] [com.team4.koru:watch] watch activated 2 reachable false error nil
+2026-12-18 17:30:12.954 Df KoruWatch[31773:17a03] [com.team4.koru:watch] watch hello reachable false
+2026-12-18 17:30:12.954 Df KoruWatch[31773:17a08] [com.apple.wcd:WC] -[WCSession handleApplicationContextWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:30:12.955 Df KoruWatch[31773:17a08] [com.apple.wcd:WC] -[WCSession handleFileResultWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:30:12.955 Df KoruWatch[31773:17a08] [com.apple.wcd:WC] -[WCSession handleIncomingFileWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:30:12.955 Df KoruWatch[31773:17a08] [com.apple.wcd:WC] -[WCSession handleUserInfoResultWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:30:12.955 Df KoruWatch[31773:17a08] [com.apple.wcd:WC] -[WCSession handleIncomingUserInfoWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:30:12.955 Df KoruWatch[31773:17a06] [com.apple.wcd:WC] -[WCSession didSessionStateChange:withChangeHandler:] no change
+2026-12-18 17:30:13.018 Df KoruWatch[31773:17a03] [com.apple.wcd:WC] -[WCSession onqueue_dequeueContent]_block_invoke_2 hasContentPending: NO
+2026-12-18 17:30:13.273 Df KoruWatch[31773:17a06] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x101993a40>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1069 (elapsed = 0), _expireHandler: <__NSGlobalBlock__: 0x1e5ffc0b0>
+2026-12-18 17:30:13.273 Df KoruWatch[31773:17a06] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x1018fe1c0> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x101993a40>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1069 (elapsed = 0))
+2026-12-18 17:31:34.802 Df KoruWatch[36898:1abfb] [com.apple.wcd:WC] -[WCSession _init] WCSession initialized
+2026-12-18 17:31:34.803 Df KoruWatch[36898:1abfb] [com.apple.wcd:WC] -[WCSession setDelegate:] delegateSupportsAsyncActivate: YES, delegateSupportsActiveDeviceSwitch: NO
+2026-12-18 17:31:34.803 A  KoruWatch[36898:1abfb] (WatchConnectivity) activateSession
+2026-12-18 17:31:34.803 Df KoruWatch[36898:1abfb] [com.apple.wcd:WC] -[WCSession activateSession]_block_invoke
+2026-12-18 17:31:34.803 Df KoruWatch[36898:1abfb] [com.apple.wcd:WC] -[WCSession activateSession]_block_invoke informing daemon ready for session state
+2026-12-18 17:31:34.843 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession handleSessionStateChanged:]_block_invoke <WCSessionState: 0x104fbd890, reachable: NO, paired: YES, iOSDeviceNeedsFirstUnlock: NO, pairingID: 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F, pairedDevicesPairingIDs: (null), appInstallationID: (null), standalone: NO, companionAppInstalled: YES>
+2026-12-18 17:31:34.843 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession onqueue_completeSwitchTask:withSessionState:] <WCActiveDeviceSwitchTask: 0x104fa2280, clientReadyForSessionState: YES, taskState: ActivationRequested>
+2026-12-18 17:31:34.843 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession onDelegateQueueIfTriggeringKVO_updateSessionState:triggerKVO:] <WCSessionState: 0x104fbd890, reachable: NO, paired: YES, iOSDeviceNeedsFirstUnlock: NO, pairingID: 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F, pairedDevicesPairingIDs: (null), appInstallationID: (null), standalone: NO, companionAppInstalled: YES>, triggerKVO: NO
+2026-12-18 17:31:34.843 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession updatePairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:31:34.843 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession onqueue_loadPersistedContent] loading persisted content
+2026-12-18 17:31:34.844 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession onqueue_loadFileTransferProgress] for number of file transfers 0
+2026-12-18 17:31:34.845 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession handleApplicationContextWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:31:34.845 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession handleUserInfoResultWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:31:34.845 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession handleIncomingUserInfoWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:31:34.845 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession handleFileResultWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:31:34.846 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession handleIncomingFileWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:31:34.881 Df KoruWatch[36898:1ac43] [com.apple.wcd:WC] -[WCSession onqueue_completeSwitchTask:withSessionState:]_block_invoke_2 hasContentPending: YES
+2026-12-18 17:31:34.887 Df KoruWatch[36898:1ac43] [com.team4.koru:watch] watch activated 2 reachable false error nil
+2026-12-18 17:31:34.888 Df KoruWatch[36898:1ac43] [com.team4.koru:watch] watch hello reachable false
+2026-12-18 17:31:34.888 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession handleApplicationContextWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:31:34.888 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession handleFileResultWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:31:34.888 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession handleIncomingFileWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:31:34.888 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession handleUserInfoResultWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:31:34.888 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession handleIncomingUserInfoWithPairingID:] 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+2026-12-18 17:31:34.919 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession handleSessionStateChanged:]_block_invoke <WCSessionState: 0x1084001b0, reachable: YES, paired: YES, iOSDeviceNeedsFirstUnlock: NO, pairingID: 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F, pairedDevicesPairingIDs: (null), appInstallationID: (null), standalone: NO, companionAppInstalled: YES>
+2026-12-18 17:31:34.923 Df KoruWatch[36898:1ac39] [com.apple.xpc:session] [0x104fd8910] Session created.
+2026-12-18 17:31:34.923 Df KoruWatch[36898:1ac39] [com.apple.xpc:session] [0x104fd8910] Session created from connection [0x104c443c0]
+2026-12-18 17:31:34.924 Df KoruWatch[36898:1ac39] [com.apple.xpc:session] [0x104fd8910] Session activated
+2026-12-18 17:31:35.290 Df KoruWatch[36898:1ac43] [com.apple.wcd:WC] -[WCSession onqueue_dequeueContent]_block_invoke_2 hasContentPending: NO
+2026-12-18 17:31:35.290 Df KoruWatch[36898:1ac43] [com.apple.wcd:WC] -[WCSession onDelegateQueueIfTriggeringKVO_updateSessionState:triggerKVO:] <WCSessionState: 0x1084001b0, reachable: YES, paired: YES, iOSDeviceNeedsFirstUnlock: NO, pairingID: 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F, pairedDevicesPairingIDs: (null), appInstallationID: (null), standalone: NO, companionAppInstalled: YES>, triggerKVO: YES
+2026-12-18 17:31:35.290 Df KoruWatch[36898:1ac43] [com.apple.wcd:WC] -[WCSession onqueue_handleUpdateSessionState:]_block_invoke notifying client session reachability changed
+2026-12-18 17:31:35.290 Df KoruWatch[36898:1ac43] [com.team4.koru:watch] watch reachable true
+2026-12-18 17:31:35.290 Df KoruWatch[36898:1ac43] [com.team4.koru:watch] watch hello reachable true
+2026-12-18 17:31:35.290 Df KoruWatch[36898:1ac43] [com.apple.wcd:WC] -[WCSession sendMessage:replyHandler:errorHandler:]_block_invoke hasReplyHandler: YES, hasErrorHandler: YES
+2026-12-18 17:31:35.291 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession onqueue_sendMessageData:replyHandler:errorHandler:dictionaryMessage:] size: 13, messageID: 4C856B01-2594-482B-BEB5-6C0CE9A66676
+2026-12-18 17:31:35.291 Df KoruWatch[36898:1ac4b] [com.apple.wcd:WC] -[WCSession onqueue_cancelMessagesIfAppropriate] shouldCancel: NO
