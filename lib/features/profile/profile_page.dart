@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../app/data_sync.dart';
 import '../../app/routes.dart';
 import '../../app/session_controller.dart';
+import '../../app/watch/watch_bridge.dart';
 import '../../core/format/numbers.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/local/local_store.dart';
@@ -14,6 +15,7 @@ import '../common/role_label.dart';
 import '../meetings/widgets/meeting_widgets.dart';
 import 'profile_view_model.dart';
 import 'widgets/profile_widgets.dart';
+import 'widgets/watch_status_sheet.dart';
 
 /// 09 · Profil: "Okuduklarım" and "Buluşmalarım" under the member's
 /// numbers. The account menu holds club change, style guide and sign out.
@@ -43,7 +45,7 @@ class ProfilePage extends StatelessWidget {
   }
 }
 
-enum _AccountAction { changeGroup, styleGuide, signOut }
+enum _AccountAction { changeGroup, watch, styleGuide, signOut }
 
 class _ProfileBody extends StatelessWidget {
   const _ProfileBody();
@@ -57,6 +59,7 @@ class _ProfileBody extends StatelessWidget {
   }
 
   Future<void> _openAccountMenu(BuildContext context) async {
+    final watch = context.read<WatchBridge?>();
     final action = await showModalBottomSheet<_AccountAction>(
       context: context,
       useRootNavigator: true,
@@ -73,6 +76,9 @@ class _ProfileBody extends StatelessWidget {
             children: [
               tile(Icons.groups_outlined, 'Grubu değiştir',
                   _AccountAction.changeGroup),
+              if (watch != null)
+                tile(Icons.watch_outlined, 'Apple Watch',
+                    _AccountAction.watch),
               tile(Icons.palette_outlined, 'Stil rehberi',
                   _AccountAction.styleGuide),
               tile(Icons.logout, 'Çıkış yap', _AccountAction.signOut),
@@ -85,6 +91,14 @@ class _ProfileBody extends StatelessWidget {
     switch (action) {
       case _AccountAction.changeGroup:
         context.go(Routes.groups);
+      case _AccountAction.watch:
+        if (watch == null) return;
+        watch.refreshStatus();
+        await showModalBottomSheet<void>(
+          context: context,
+          useRootNavigator: true,
+          builder: (_) => WatchStatusSheet(watch: watch),
+        );
       case _AccountAction.styleGuide:
         context.push(Routes.styleGuide);
       case _AccountAction.signOut:

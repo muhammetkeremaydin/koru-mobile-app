@@ -1,0 +1,76 @@
+# Builds the iPhone app with its Apple Watch companion on a GitHub Mac and
+# takes screenshots of the watch app (demo data). Nobody on the team needs
+# Xcode for this check; see the "Actions" tab of the repository.
+name: iOS + Apple Watch
+
+on:
+  push:
+    branches: [watch-ci]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Flutter analyze and tests
+        run: |
+          flutter --version
+          flutter pub get
+          flutter analyze
+          flutter test
+
+      - name: Build the iPhone app (with the watch app inside)
+        run: flutter build ios --simulator --debug
+
+      - name: Build the watch app on its own
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/Runner.xcodeproj -scheme KoruWatch \
+            -configuration Debug \
+            -destination 'generic/platform=watchOS Simulator' \
+            -derivedDataPath build/watch \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
+            build | tail -40
+          ls build/watch/Build/Products/Debug-watchsimulator/KoruWatch.app
+
+      - name: Watch screenshots (demo data)
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          w=[x for k,v in d.items() if "watchOS" in k for x in v if "Series" in x["name"] or "Ultra" in x["name"]]
+          w.sort(key=lambda x: ("Ultra" in x["name"], x["name"]))
+          print(w[-1]["udid"] if w else "")')
+          test -n "$UDID"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          APP=build/watch/Build/Products/Debug-watchsimulator/KoruWatch.app
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p shots
+          for PAGE in -1 0 1 2; do
+            xcrun simctl terminate "$UDID" com.team4.koru.watchkitapp || true
+            xcrun simctl launch "$UDID" com.team4.koru.watchkitapp -demo YES -page "$PAGE"
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "shots/page$PAGE.png"
+          done
+          # Without the demo flag and without a phone: the setup screen.
+          xcrun simctl uninstall "$UDID" com.team4.koru.watchkitapp
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" com.team4.koru.watchkitapp
+          sleep 6
+          xcrun simctl io "$UDID" screenshot shots/setup.png
+          xcrun simctl list devices | grep -i "$UDID"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: watch-screenshots
+          path: shots/

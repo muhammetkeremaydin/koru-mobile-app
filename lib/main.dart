@@ -1,6 +1,7 @@
-import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry;
+import 'package:flutter/foundation.dart'
+    show LicenseEntryWithLineBreaks, LicenseRegistry, TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart' show MethodChannel, rootBundle;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +10,8 @@ import 'app/data_sync.dart';
 import 'app/router.dart';
 import 'app/routes.dart';
 import 'app/session_controller.dart';
+import 'app/session_keeper.dart';
+import 'app/watch/watch_bridge.dart';
 import 'core/theme/koru_theme.dart';
 import 'core/theme/theme_controller.dart';
 import 'data/local/demo_seed.dart';
@@ -23,8 +26,18 @@ Future<void> main() async {
   final themeController = await ThemeController.load();
   final store = await SqliteLocalStore.open();
   // Fills an empty device with the demo club; real data comes in step 6.
-  await seedDemoData(store);
-  runApp(KoruApp(themeController: themeController, store: store));
+  // The first start still opens on the login screen.
+  if (await seedDemoData(store)) await store.signOutCurrent();
+  final session = await SessionKeeper(store).restore();
+  runApp(KoruApp(
+    themeController: themeController,
+    store: store,
+    session: session,
+    // The Apple Watch app only pairs with the iPhone.
+    watchChannel: !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS
+        ? const MethodChannel(WatchBridge.channelName)
+        : null,
+  ));
 }
 
 /// The bundled fonts are OFL licensed; their licenses appear on the
@@ -45,7 +58,8 @@ void _registerFontLicenses() {
 
 /// Root widget: provides the theme, the session, the on-device store,
 /// [DataSync] and the book catalog (Open Library), and hands navigation to
-/// go_router. [session], [catalog] and [initialLocation] exist for tests.
+/// go_router. With a [watchChannel] (iOS) it also keeps the Apple Watch up
+/// to date. [session], [catalog] and [initialLocation] exist for tests.
 class KoruApp extends StatefulWidget {
   const KoruApp({
     super.key,
@@ -53,6 +67,7 @@ class KoruApp extends StatefulWidget {
     required this.store,
     this.session,
     this.catalog,
+    this.watchChannel,
     this.initialLocation = Routes.home,
   });
 
@@ -60,6 +75,7 @@ class KoruApp extends StatefulWidget {
   final LocalStore store;
   final SessionController? session;
   final BookCatalog? catalog;
+  final MethodChannel? watchChannel;
   final String initialLocation;
 
   @override
@@ -73,12 +89,22 @@ class _KoruAppState extends State<KoruApp> {
   late final OpenLibraryClient? _openLibrary =
       widget.catalog == null ? OpenLibraryClient() : null;
   late final BookCatalog _catalog = widget.catalog ?? _openLibrary!;
+  late final WatchBridge? _watch = switch (widget.watchChannel) {
+    final channel? => WatchBridge(
+        channel: channel,
+        store: widget.store,
+        sync: _sync,
+        session: _session,
+      )..start(),
+    null => null,
+  };
   late final GoRouter _router =
       buildRouter(_session, initialLocation: widget.initialLocation);
 
   @override
   void dispose() {
     _router.dispose();
+    _watch?.dispose();
     _sync.dispose();
     _openLibrary?.close();
     if (widget.session == null) _session.dispose();
@@ -96,6 +122,7 @@ class _KoruAppState extends State<KoruApp> {
         Provider<LocalStore>.value(value: widget.store),
         ChangeNotifierProvider<DataSync>.value(value: _sync),
         Provider<BookCatalog>.value(value: _catalog),
+        ChangeNotifierProvider<WatchBridge?>.value(value: _watch),
       ],
       child: Consumer<ThemeController>(
         builder: (context, theme, _) => MaterialApp.router(

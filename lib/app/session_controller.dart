@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 
 /// Who is signed in and which club is open.
 ///
-/// In-memory for now; step 6 backs it with Firebase Auth and remembers the
-/// selected group on the device.
+/// Holds the state only; `SessionKeeper` restores and saves it. Step 6
+/// takes the account from Firebase Auth.
 class SessionController extends ChangeNotifier {
   SessionController({
     bool signedIn = false,
