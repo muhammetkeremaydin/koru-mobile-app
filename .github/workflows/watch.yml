@@ -106,16 +106,24 @@ jobs:
             echo "No companion install; installing the watch app directly"
             xcrun simctl install "$WATCH" build/ios/iphonesimulator/Runner.app/Watch/KoruWatch.app
           fi
+          sleep 30
           xcrun simctl launch "$PHONE" com.team4.koru
           sleep 25
-          xcrun simctl launch "$WATCH" com.team4.koru.watchkitapp
+          launch_watch() {
+            for t in 1 2 3 4 5 6; do
+              xcrun simctl launch "$WATCH" com.team4.koru.watchkitapp && return 0
+              sleep 15
+            done
+            return 1
+          }
+          launch_watch
           sleep 20
           # WCSession needs a restart after the first install on simulators.
           xcrun simctl terminate "$PHONE" com.team4.koru || true
           xcrun simctl launch "$PHONE" com.team4.koru
           sleep 25
           xcrun simctl terminate "$WATCH" com.team4.koru.watchkitapp || true
-          xcrun simctl launch "$WATCH" com.team4.koru.watchkitapp
+          launch_watch
           sleep 25
           xcrun simctl io "$PHONE" screenshot shots/phone.png
           xcrun simctl io "$WATCH" screenshot shots/watch-linked.png
