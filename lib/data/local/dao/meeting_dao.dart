@@ -2,6 +2,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../../models/book.dart';
 import '../../models/meeting.dart';
+import '../../models/plan.dart';
 import 'upsert.dart';
 
 class MeetingDao {
@@ -22,6 +23,39 @@ class MeetingDao {
     final rows =
         await _db.query('meetings', where: 'id = ?', whereArgs: [id]);
     return rows.isEmpty ? null : Meeting.fromMap(rows.first);
+  }
+
+  Future<void> setStatus(String id, MeetingStatus status) async {
+    await _db.update('meetings', {'status': status.name},
+        where: 'id = ?', whereArgs: [id]);
+  }
+
+  Future<void> saveMemberRsvps(String meetingId, List<String> uids) async {
+    await _db.delete('member_rsvps',
+        where: 'meeting_id = ?', whereArgs: [meetingId]);
+    for (final uid in uids) {
+      await _db.insert(
+          'member_rsvps', {'meeting_id': meetingId, 'member_uid': uid});
+    }
+  }
+
+  /// Members coming to [meetingId], by name. [uid]'s own answer is the one
+  /// in my_rsvps, whatever the mirrored list says.
+  Future<List<GroupMember>> attendees(String uid, String meetingId) async {
+    final rows = await _db.rawQuery('''
+SELECT g.uid, g.name, g.color
+FROM meetings m
+JOIN group_members g ON g.group_id = m.group_id
+WHERE m.id = ?
+  AND CASE WHEN g.uid = ?
+        THEN EXISTS (SELECT 1 FROM my_rsvps r
+                     WHERE r.meeting_id = m.id AND r.account_uid = g.uid
+                       AND r.coming = 1)
+        ELSE EXISTS (SELECT 1 FROM member_rsvps o
+                     WHERE o.meeting_id = m.id AND o.member_uid = g.uid)
+      END
+ORDER BY g.name''', [meetingId, uid]);
+    return rows.map(GroupMember.fromMap).toList();
   }
 
   /// Planned meetings from [now] on, soonest first.

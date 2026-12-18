@@ -45,7 +45,7 @@ class BookCover extends StatelessWidget {
     final longest = title
         .split(' ')
         .fold<int>(1, (a, word) => word.length > a ? word.length : a);
-    final fits = width * 0.74 / (longest * 0.56);
+    final fits = width * 0.74 / (longest * 0.68);
     return fits < width * 0.13 ? fits : width * 0.13;
   }
 

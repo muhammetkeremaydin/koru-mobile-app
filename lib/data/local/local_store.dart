@@ -48,6 +48,17 @@ abstract interface class LocalStore {
 
   // Meetings and RSVPs (call upsertBooks first: meetings point to books)
   Future<void> upsertMeetings(List<Meeting> meetings);
+
+  /// "Yeni buluşma": saves the meeting and its book, takes the book off
+  /// the plan and answers "Geliyorum" for [uid], all or nothing.
+  Future<void> createMeeting(String uid, Meeting meeting, Book book);
+  Future<void> setMeetingStatus(String meetingId, MeetingStatus status);
+
+  /// Replaces who, apart from the accounts here, is coming.
+  Future<void> saveMemberRsvps(String meetingId, List<String> memberUids);
+
+  /// Everyone coming to the meeting, [uid] included if they said so.
+  Future<List<GroupMember>> attendees(String uid, String meetingId);
   Future<List<Meeting>> upcomingMeetings(String groupId);
   Future<List<MeetingHistoryItem>> meetingHistory(
     String uid,

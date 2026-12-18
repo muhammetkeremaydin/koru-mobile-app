@@ -1,3 +1,4 @@
+export 'avatar_stack.dart';
 export 'book_cover.dart';
 export 'book_thumb.dart';
 export 'highlight_label.dart';

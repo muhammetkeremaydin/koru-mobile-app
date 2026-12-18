@@ -19,6 +19,8 @@ class MeetingDetailViewModel extends SyncedViewModel {
   final String meetingId;
 
   MeetingHistoryItem? _item;
+  List<GroupMember> _attendees = const [];
+  bool _canManage = false;
 
   /// null after loading = no meeting with this id.
   MeetingHistoryItem? get item => _item;
@@ -31,6 +33,21 @@ class MeetingDetailViewModel extends SyncedViewModel {
         !m.date.isBefore(_clock());
   }
 
+  /// Everyone who said "Geliyorum", the member included.
+  List<GroupMember> get attendees => _attendees;
+
+  /// An owner or admin can call off a meeting that has not started...
+  bool get canCancel => _canManage && canAnswer;
+
+  /// ...and close one that has, so it counts as attended.
+  bool get canMarkDone {
+    final m = _item?.meeting;
+    return _canManage &&
+        m != null &&
+        m.status == MeetingStatus.planned &&
+        m.date.isBefore(_clock());
+  }
+
   bool get canReview {
     final m = _item?.meeting;
     return m != null && m.status != MeetingStatus.cancelled;
@@ -38,7 +55,26 @@ class MeetingDetailViewModel extends SyncedViewModel {
 
   @override
   Future<void> fetch() async {
-    _item = await _store.meetingForMember(uid, meetingId);
+    final item = await _store.meetingForMember(uid, meetingId);
+    final attendees = await _store.attendees(uid, meetingId);
+    final groups = await _store.groupsOf(uid);
+    _item = item;
+    _attendees = attendees;
+    _canManage = groups
+        .any((m) => m.group.id == item?.meeting.groupId && m.canManage);
+  }
+
+  Future<void> cancel() async {
+    if (canCancel) await _setStatus(MeetingStatus.cancelled);
+  }
+
+  Future<void> markDone() async {
+    if (canMarkDone) await _setStatus(MeetingStatus.done);
+  }
+
+  Future<void> _setStatus(MeetingStatus status) async {
+    await _store.setMeetingStatus(meetingId, status);
+    sync.changed();
   }
 
   Future<void> answer({required bool coming}) async {

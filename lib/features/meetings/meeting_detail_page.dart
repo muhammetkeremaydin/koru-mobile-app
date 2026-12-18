@@ -84,6 +84,29 @@ class _DetailContent extends StatelessWidget {
         null => 'Bu buluşmaya cevap vermemiştin.',
       };
 
+  Future<void> _confirmCancel(BuildContext context) async {
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('Buluşma iptal edilsin mi?'),
+        content: const Text(
+          'Buluşma listeden kalkar ve kimse cevap veremez. Bu geri alınamaz.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(false),
+            child: const Text('Vazgeç'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(true),
+            child: const Text('İptal et'),
+          ),
+        ],
+      ),
+    );
+    if (yes == true) await vm.cancel();
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = KoruColors.of(context);
@@ -140,12 +163,14 @@ class _DetailContent extends StatelessWidget {
           if (ratings != null)
             InfoLine(icon: Icons.star_outline, text: 'Puanların: $ratings'),
           const SizedBox(height: 28),
-          if (vm.canAnswer)
+          if (vm.canAnswer) ...[
+            AttendeeLine(people: vm.attendees, uid: vm.uid),
+            const SizedBox(height: 16),
             RsvpControl(
               coming: item.coming,
               onAnswer: (coming) => vm.answer(coming: coming),
-            )
-          else
+            ),
+          ] else
             Text(
               m.status == MeetingStatus.cancelled
                   ? 'Bu buluşma iptal edildi.'
@@ -160,6 +185,25 @@ class _DetailContent extends StatelessWidget {
                   : 'Değerlendirmeni düzenle',
               icon: Icons.edit_outlined,
               onPressed: () => context.go(Routes.review(m.id)),
+            ),
+          ],
+          if (vm.canMarkDone) ...[
+            const SizedBox(height: 12),
+            KoruOutlinedButton(
+              label: 'Buluşma yapıldı',
+              icon: Icons.done_all,
+              shadow: false,
+              onPressed: vm.markDone,
+            ),
+          ],
+          if (vm.canCancel) ...[
+            const SizedBox(height: 12),
+            Center(
+              child: TextButton(
+                style: TextButton.styleFrom(foregroundColor: c.danger),
+                onPressed: () => _confirmCancel(context),
+                child: const Text('Buluşmayı iptal et'),
+              ),
             ),
           ],
         ],

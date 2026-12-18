@@ -98,7 +98,7 @@ void main() {
     expect(find.text('Okuma durumu'), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
 
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.text('Dönüşüm'), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);

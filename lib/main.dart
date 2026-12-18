@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -103,6 +104,10 @@ class _KoruAppState extends State<KoruApp> {
           theme: buildKoruTheme(Brightness.light),
           darkTheme: buildKoruTheme(Brightness.dark),
           themeMode: theme.mode,
+          // Date and time pickers, tooltips and dialogs in Turkish.
+          locale: const Locale('tr'),
+          supportedLocales: const [Locale('tr')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
           routerConfig: _router,
         ),
       ),

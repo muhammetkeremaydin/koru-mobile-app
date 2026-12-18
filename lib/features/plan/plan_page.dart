@@ -10,6 +10,7 @@ import '../../core/widgets/widgets.dart';
 import '../../data/local/local_store.dart';
 import '../../data/models/models.dart';
 import '../common/load_state_view.dart';
+import '../meetings/new_meeting_page.dart';
 import 'plan_view_model.dart';
 import 'widgets/plan_list.dart';
 
@@ -40,6 +41,8 @@ class PlanPage extends StatelessWidget {
   }
 }
 
+enum _PlanAction { scheduleMeeting, remove }
+
 class _PlanBody extends StatelessWidget {
   const _PlanBody();
 
@@ -57,7 +60,7 @@ class _PlanBody extends StatelessWidget {
     PlanItem item,
   ) async {
     if (!vm.canRemove(item)) return;
-    final remove = await showModalBottomSheet<bool>(
+    final action = await showModalBottomSheet<_PlanAction>(
       context: context,
       useRootNavigator: true,
       builder: (sheet) => SafeArea(
@@ -71,17 +74,28 @@ class _PlanBody extends StatelessWidget {
                 style: Theme.of(sheet).textTheme.titleLarge,
               ),
             ),
+            if (vm.canManage)
+              ListTile(
+                leading: const Icon(Icons.event_outlined),
+                title: const Text('Bu kitapla buluşma planla'),
+                onTap: () =>
+                    Navigator.of(sheet).pop(_PlanAction.scheduleMeeting),
+              ),
             ListTile(
               leading: const Icon(Icons.delete_outline),
               title: const Text('Öneriyi kaldır'),
               subtitle: const Text('Verilen oylar da silinir.'),
-              onTap: () => Navigator.of(sheet).pop(true),
+              onTap: () => Navigator.of(sheet).pop(_PlanAction.remove),
             ),
           ],
         ),
       ),
     );
-    if (remove != true) return;
+    if (action == null || !context.mounted) return;
+    if (action == _PlanAction.scheduleMeeting) {
+      await openNewMeeting(context, planId: item.id);
+      return;
+    }
     await vm.remove(item);
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(

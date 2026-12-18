@@ -9,6 +9,7 @@ import '../features/groups/group_select_page.dart';
 import '../features/home/home_page.dart';
 import '../features/meetings/meeting_detail_page.dart';
 import '../features/meetings/meetings_page.dart';
+import '../features/meetings/new_meeting_page.dart';
 import '../features/meetings/review_page.dart';
 import '../features/plan/plan_page.dart';
 import '../features/plan/suggest_book_page.dart';
@@ -62,6 +63,12 @@ GoRouter buildRouter(
         path: Routes.styleGuide,
         builder: (context, state) => StyleGuidePage(
           themeController: Provider.of<ThemeController>(context, listen: false),
+        ),
+      ),
+      GoRoute(
+        path: Routes.newMeetingPath,
+        builder: (context, state) => NewMeetingPage(
+          planId: state.uri.queryParameters['plan'],
         ),
       ),
       StatefulShellRoute.indexedStack(

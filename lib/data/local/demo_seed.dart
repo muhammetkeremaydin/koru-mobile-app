@@ -122,6 +122,12 @@ Future<bool> seedDemoData(LocalStore store, {DateTime? now}) async {
   await store.setRsvp(efe.uid, 'demo-m3', coming: true);
   await store.setRsvp(efe.uid, 'demo-m4', coming: true);
 
+  // Who else is coming to the next one.
+  await store.saveMemberRsvps(
+    'demo-m4',
+    ['demo-kerem', 'demo-elif', 'demo-zeynep'],
+  );
+
   // Meeting reviews: how the evenings went.
   await store.submitMeetingReview(
     efe.uid,

@@ -156,6 +156,30 @@ class SqliteLocalStore implements LocalStore {
   }
 
   @override
+  Future<void> createMeeting(String uid, Meeting meeting, Book book) =>
+      _db.transaction((txn) async {
+        final dao = MeetingDao(txn);
+        await BookDao(txn).save(book);
+        await dao.save(meeting);
+        await dao.setRsvp(uid, meeting.id, coming: true, at: _clock());
+        await PlanDao(txn).removeBook(meeting.groupId, book.id);
+      });
+
+  @override
+  Future<void> setMeetingStatus(String meetingId, MeetingStatus status) =>
+      MeetingDao(_db).setStatus(meetingId, status);
+
+  @override
+  Future<void> saveMemberRsvps(String meetingId, List<String> memberUids) =>
+      _db.transaction(
+        (txn) => MeetingDao(txn).saveMemberRsvps(meetingId, memberUids),
+      );
+
+  @override
+  Future<List<GroupMember>> attendees(String uid, String meetingId) =>
+      MeetingDao(_db).attendees(uid, meetingId);
+
+  @override
   Future<List<Meeting>> upcomingMeetings(String groupId) =>
       MeetingDao(_db).upcoming(groupId, _clock());
 

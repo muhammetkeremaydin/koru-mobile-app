@@ -79,6 +79,11 @@ ORDER BY vote_count DESC, p.created_at ASC, p.id ASC''', [uid, groupId]);
     await _db.delete('plans', where: 'id = ?', whereArgs: [planId]);
   }
 
+  Future<void> removeBook(String groupId, String bookId) async {
+    await _db.delete('plans',
+        where: 'group_id = ? AND book_id = ?', whereArgs: [groupId, bookId]);
+  }
+
   /// Moves the member's single vote; null takes it back.
   Future<void> vote({
     required String uid,

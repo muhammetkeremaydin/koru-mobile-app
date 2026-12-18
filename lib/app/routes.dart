@@ -6,6 +6,14 @@ abstract final class Routes {
   static const meetings = '/meetings'; // 04
   static String meeting(String id) => '/meetings/$id'; // 05
   static String review(String id) => '/meetings/$id/review'; // 06
+
+  /// Full screen form; [planId] preselects a suggested book.
+  static const newMeetingPath = '/new-meeting';
+  static String newMeeting({String? planId}) => Uri(
+        path: newMeetingPath,
+        queryParameters: planId == null ? null : {'plan': planId},
+      ).toString();
+
   static const plan = '/plan'; // 07
   static const suggestBook = '/plan/suggest'; // 08
   static const profile = '/profile'; // 09

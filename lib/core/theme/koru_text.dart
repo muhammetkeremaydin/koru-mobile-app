@@ -96,3 +96,7 @@ TextTheme koruTextTheme({required Color text, required Color muted}) {
 /// locale aware.
 String trUpper(String s) =>
     s.replaceAll('i', 'İ').replaceAll('ı', 'I').toUpperCase();
+
+/// First letter in upper case: "sen" -> "Sen", "ilk" -> "İlk".
+String trCapitalize(String s) =>
+    s.isEmpty ? s : trUpper(s.substring(0, 1)) + s.substring(1);

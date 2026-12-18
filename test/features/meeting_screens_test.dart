@@ -27,6 +27,16 @@ Future<FakeLocalStore> _pump(WidgetTester tester, String location) async {
   return store;
 }
 
+/// The page is longer than the test screen and its list is lazy.
+Future<void> _scrollTo(WidgetTester tester, Finder finder) async {
+  await tester.scrollUntilVisible(
+    finder,
+    120,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.pumpAndSettle();
+}
+
 Finder _tab(String label) => find.descendant(
       of: find.byType(NavigationBar),
       matching: find.text(label),
@@ -38,6 +48,7 @@ void main() {
     expect(find.text('Tutunamayanlar'), findsOneWidget);
     expect(find.text('1-4. bölüm'), findsOneWidget);
     expect(find.text('7 gün sonra'), findsOneWidget);
+    await _scrollTo(tester, find.text('Dönüşüm'));
     expect(find.text('SON BULUŞMA'), findsOneWidget);
     expect(find.text('Dönüşüm'), findsOneWidget);
   });
@@ -45,6 +56,7 @@ void main() {
   testWidgets('Geliyorum is saved and shown on the detail too',
       (tester) async {
     final store = await _pump(tester, Routes.home);
+    await _scrollTo(tester, find.text('Geliyorum'));
     await tester.tap(find.text('Geliyorum'));
     await tester.pumpAndSettle();
     expect(store.rsvps['demo-efe|demo-m4'], isTrue);
@@ -54,6 +66,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tutunamayanlar'));
     await tester.pumpAndSettle();
+    await _scrollTo(tester, find.text('Geliyorsun'));
     expect(find.text('Geliyorsun'), findsOneWidget);
 
     // Changing the answer on the detail updates the home tab as well.

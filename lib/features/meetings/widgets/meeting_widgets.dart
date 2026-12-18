@@ -3,6 +3,7 @@ import 'package:flutter/services.dart' show HapticFeedback;
 
 import '../../../core/format/dates.dart';
 import '../../../core/theme/koru_colors.dart';
+import '../../../core/theme/koru_text.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../data/models/models.dart';
 
@@ -117,6 +118,56 @@ class MeetingRow extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// "Kerem, Elif ve sen"; the member always comes last.
+String attendeeNames(List<GroupMember> people, String uid) {
+  final names = [
+    for (final p in people)
+      if (p.uid != uid) p.name,
+    if (people.any((p) => p.uid == uid)) 'sen',
+  ];
+  if (names.length < 2) return names.isEmpty ? '' : trCapitalize(names.single);
+  return '${names.sublist(0, names.length - 1).join(', ')} ve ${names.last}';
+}
+
+/// Avatars, how many are coming and their names.
+class AttendeeLine extends StatelessWidget {
+  const AttendeeLine({super.key, required this.people, required this.uid});
+
+  final List<GroupMember> people;
+  final String uid;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    if (people.isEmpty) {
+      return Text(
+        'Henüz kimse geleceğini söylemedi.',
+        style: text.bodySmall,
+      );
+    }
+    return Row(
+      children: [
+        AvatarStack(people: [for (final p in people) (p.name, p.color)]),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('${people.length} kişi geliyor', style: text.titleSmall),
+              Text(
+                attendeeNames(people, uid),
+                style: text.bodySmall,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

@@ -104,6 +104,11 @@ class FakeLocalStore implements LocalStore {
   final List<({String bookId, String by})> planRows = [];
   final Map<String, String> votes = {};
 
+  /// Other members coming, by meeting id.
+  final Map<String, List<String>> memberRsvps = {
+    'demo-m4': ['demo-kerem'],
+  };
+
   /// Shelf entries and favorites, keyed 'uid|bookId'.
   final Map<String, BookReview> shelfReviews = {};
   final Set<String> favoriteKeys = {};
@@ -211,6 +216,29 @@ class FakeLocalStore implements LocalStore {
     );
     meetingRatings[key] = review.rating!;
   }
+
+  @override
+  Future<void> createMeeting(String uid, Meeting meeting, Book book) async {
+    books[book.id] = book;
+    meetings.add(meeting);
+    rsvps['$uid|${meeting.id}'] = true;
+    await removePlan(book.id);
+  }
+
+  @override
+  Future<void> setMeetingStatus(String meetingId, MeetingStatus status) async {
+    final i = meetings.indexWhere((m) => m.id == meetingId);
+    meetings[i] = meetings[i].copyWith(status: status);
+  }
+
+  @override
+  Future<List<GroupMember>> attendees(String uid, String meetingId) async => [
+        for (final m in clubMembers)
+          if (m.uid == uid
+              ? rsvps['$uid|$meetingId'] ?? false
+              : memberRsvps[meetingId]?.contains(m.uid) ?? false)
+            m,
+      ];
 
   @override
   Future<List<GroupMember>> members(String groupId) async => clubMembers;
