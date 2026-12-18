@@ -1,0 +1,2 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-18 16:50:51.522 Df log[38092:0] [com.apple.log:] log run noninteractively, parent: 3684 (launchd_sim), args: 'log' 'show' '--last' '3m' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "KoruWatch"'
