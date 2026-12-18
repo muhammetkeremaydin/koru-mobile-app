@@ -17,6 +17,8 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
+          # The version the team builds with (pubspec.lock), not the newest.
+          flutter-version: 3.44.x
           channel: stable
           cache: true
 
