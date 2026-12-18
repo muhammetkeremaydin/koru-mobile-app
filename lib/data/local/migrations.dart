@@ -39,6 +39,13 @@ WHERE r.reading_status <> 'notStarted'
       AND r2.reading_status <> 'notStarted')''',
     'DROP TABLE my_reviews',
   ],
+  // 2 -> 3: only new tables, nothing to move.
+  3: [
+    kCreateGroupMembers,
+    kCreatePlans,
+    kCreateVotes,
+    kCreateMemberRsvps,
+  ],
 };
 
 /// Runs inside the transaction that sqflite opens for onUpgrade.

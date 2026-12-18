@@ -12,7 +12,9 @@ library;
 /// History: 1 = first release (one review per meeting, my_reviews).
 ///          2 = book and meeting are reviewed separately (meeting_reviews,
 ///              book_reviews); books read outside the club can be added.
-const int kSchemaVersion = 2;
+///          3 = the club side of a group: members, suggested books, votes
+///              and who is coming to a meeting.
+const int kSchemaVersion = 3;
 
 const List<String> kCreateTables = [
   '''
@@ -83,10 +85,18 @@ CREATE TABLE sync_state (
   'CREATE INDEX idx_meetings_book ON meetings (book_id)',
   'CREATE INDEX idx_favorites_book ON favorites (book_id)',
   kIndexBookReviews,
+  kCreateGroupMembers,
+  kCreatePlans,
+  kCreateVotes,
+  kCreateMemberRsvps,
 ];
 
 /// Every table, in an order that is safe for deleting rows (children first).
 const List<String> kTables = [
+  'member_rsvps',
+  'votes',
+  'plans',
+  'group_members',
   'book_reviews',
   'meeting_reviews',
   'my_rsvps',
@@ -130,3 +140,44 @@ CREATE TABLE book_reviews (
 
 const String kIndexBookReviews =
     'CREATE INDEX idx_book_reviews_book ON book_reviews (book_id)';
+
+/// Everyone in a cached club, mirrored from `groups/{id}/members`. Most of
+/// them never sign in on this phone, so `uid` does not point to accounts.
+const String kCreateGroupMembers = '''
+CREATE TABLE group_members (
+  group_id TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+  uid      TEXT NOT NULL,
+  name     TEXT NOT NULL,
+  color    TEXT NOT NULL,
+  PRIMARY KEY (group_id, uid)
+)''';
+
+/// Suggested books (07), one row per book and club.
+const String kCreatePlans = '''
+CREATE TABLE plans (
+  id           TEXT PRIMARY KEY,
+  group_id     TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+  book_id      TEXT NOT NULL REFERENCES books(id),
+  suggested_by TEXT NOT NULL,
+  created_at   INTEGER NOT NULL,
+  UNIQUE (group_id, book_id)
+)''';
+
+/// The primary key makes it one vote per member and club.
+const String kCreateVotes = '''
+CREATE TABLE votes (
+  group_id   TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+  member_uid TEXT NOT NULL,
+  plan_id    TEXT NOT NULL REFERENCES plans(id) ON DELETE CASCADE,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (group_id, member_uid)
+)''';
+
+/// Other members who said "Geliyorum" (the member's own answer stays in
+/// my_rsvps).
+const String kCreateMemberRsvps = '''
+CREATE TABLE member_rsvps (
+  meeting_id TEXT NOT NULL REFERENCES meetings(id) ON DELETE CASCADE,
+  member_uid TEXT NOT NULL,
+  PRIMARY KEY (meeting_id, member_uid)
+)''';

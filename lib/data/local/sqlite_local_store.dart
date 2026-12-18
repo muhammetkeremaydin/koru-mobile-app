@@ -5,6 +5,7 @@ import 'dao/account_dao.dart';
 import 'dao/book_dao.dart';
 import 'dao/group_dao.dart';
 import 'dao/meeting_dao.dart';
+import 'dao/plan_dao.dart';
 import 'dao/review_dao.dart';
 import 'dao/sync_state_dao.dart';
 import 'koru_database.dart';
@@ -69,6 +70,51 @@ class SqliteLocalStore implements LocalStore {
   @override
   Future<List<Membership>> groupsOf(String uid) =>
       GroupDao(_db).forAccount(uid);
+
+  @override
+  Future<void> saveMembers(String groupId, List<GroupMember> members) =>
+      _db.transaction((txn) async {
+        final dao = PlanDao(txn);
+        for (final member in members) {
+          await dao.saveMember(groupId, member);
+        }
+      });
+
+  @override
+  Future<List<GroupMember>> members(String groupId) =>
+      PlanDao(_db).members(groupId);
+
+  // Plan
+
+  @override
+  Future<List<PlanItem>> plans(String uid, String groupId) =>
+      PlanDao(_db).list(uid, groupId);
+
+  @override
+  Future<bool> addPlan(String uid, String groupId, Book book) =>
+      _db.transaction((txn) async {
+        await BookDao(txn).save(book);
+        return PlanDao(txn).add(
+          uid: uid,
+          groupId: groupId,
+          bookId: book.id,
+          at: _clock(),
+        );
+      });
+
+  @override
+  Future<void> removePlan(String planId) => PlanDao(_db).remove(planId);
+
+  @override
+  Future<void> vote(String uid, String groupId, String? planId) =>
+      _db.transaction(
+        (txn) => PlanDao(txn).vote(
+          uid: uid,
+          groupId: groupId,
+          planId: planId,
+          at: _clock(),
+        ),
+      );
 
   // Books and favorites
 

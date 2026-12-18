@@ -72,7 +72,7 @@ void main() {
 
     await tester.tap(_tab('Plan'));
     await tester.pumpAndSettle();
-    expect(find.text('07 · PLAN'), findsOneWidget);
+    expect(find.text('YOL HARİTASI'), findsOneWidget);
 
     await tester.tap(_tab('Buluşmalar'));
     await tester.pumpAndSettle();

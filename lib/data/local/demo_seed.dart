@@ -35,6 +35,14 @@ Future<bool> seedDemoData(LocalStore store, {DateTime? now}) async {
   await store.saveMembership(efe.uid, ytu, GroupRole.member);
   await store.saveMembership(kerem.uid, moda, GroupRole.member);
 
+  await store.saveMembers(moda.id, const [
+    GroupMember(uid: 'demo-efe', name: 'Efe', color: '#1F5874'),
+    GroupMember(uid: 'demo-kerem', name: 'Kerem', color: '#B5433A'),
+    GroupMember(uid: 'demo-elif', name: 'Elif', color: '#2F7A5C'),
+    GroupMember(uid: 'demo-zeynep', name: 'Zeynep', color: '#8A5A9E'),
+    GroupMember(uid: 'demo-berk', name: 'Berk', color: '#7A4A2B'),
+  ]);
+
   const madonna = Book(
       id: 'demo-madonna',
       title: 'Kürk Mantolu Madonna',
@@ -190,6 +198,43 @@ Future<bool> seedDemoData(LocalStore store, {DateTime? now}) async {
       finishedAt: daysFromToday(-40),
     ),
   );
+
+  // Plan: two books are level, Efe has not voted yet.
+  for (final (book, by, voters) in [
+    (
+      const Book(
+          id: 'demo-puslu',
+          title: 'Puslu Kıtalar Atlası',
+          author: 'İhsan Oktay Anar',
+          pages: 238),
+      'demo-kerem',
+      ['demo-kerem', 'demo-elif'],
+    ),
+    (memed, 'demo-elif', ['demo-zeynep', 'demo-berk']),
+    (
+      const Book(
+          id: 'demo-suc',
+          title: 'Suç ve Ceza',
+          author: 'Fyodor Dostoyevski',
+          pages: 687),
+      'demo-zeynep',
+      <String>[],
+    ),
+    (
+      const Book(
+          id: 'demo-bilim',
+          title: 'Bir Bilim Adamının Romanı',
+          author: 'Oğuz Atay',
+          pages: 286),
+      'demo-efe',
+      <String>[],
+    ),
+  ]) {
+    await store.addPlan(by, moda.id, book);
+    for (final voter in voters) {
+      await store.vote(voter, moda.id, '${moda.id}-${book.id}');
+    }
+  }
 
   await store.addFavorite(efe.uid, tutunamayanlar);
   await store.addFavorite(efe.uid, madonna);

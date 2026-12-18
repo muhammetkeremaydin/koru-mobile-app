@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../app/data_sync.dart';
+import '../../app/session_controller.dart';
 import '../../core/theme/koru_colors.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/local/local_store.dart';
@@ -10,11 +12,8 @@ import '../books/book_picker_view_model.dart';
 import '../books/widgets/book_search_panel.dart';
 
 /// 08 · Kitap öner, full screen over the tabs. Finds the book on Open
-/// Library (or takes it by hand), keeps it in the local book cache and
-/// returns it to Plan with `context.pop(book)`.
-///
-/// The plan list, votes and the admin-only target date are stored in
-/// Firestore (`plans`, `votes`), so they arrive with step 6.
+/// Library (or takes it by hand), puts it on the club's plan and returns
+/// it to Plan with `context.pop(book)`.
 class SuggestBookPage extends StatelessWidget {
   const SuggestBookPage({super.key});
 
@@ -41,8 +40,22 @@ class _SuggestBody extends StatelessWidget {
   Future<void> _submit(BuildContext context, BookPickerViewModel vm) async {
     final book = vm.buildBook();
     if (book == null) return;
-    await context.read<LocalStore>().upsertBooks([book]);
-    if (context.mounted) context.pop(book);
+    final session = context.read<SessionController>();
+    final uid = session.uid;
+    final groupId = session.groupId;
+    if (uid == null || groupId == null) return;
+    final sync = context.read<DataSync>();
+    final added =
+        await context.read<LocalStore>().addPlan(uid, groupId, book);
+    if (!context.mounted) return;
+    if (added) {
+      sync.changed();
+      context.pop(book);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('«${book.title}» zaten planda.')),
+      );
+    }
   }
 
   @override

@@ -3,7 +3,7 @@ import 'package:koru/data/models/models.dart';
 
 /// In-memory [LocalStore] for widget tests. Real sqflite calls do not
 /// finish inside the fake clock of testWidgets, these do. Only what the
-/// screens of steps 3 to 5 use is written; any other call fails the test
+/// screens of steps 3 to 6 use is written; any other call fails the test
 /// loudly.
 class FakeLocalStore implements LocalStore {
   FakeLocalStore({DateTime? now}) : now = now ?? DateTime.now() {
@@ -94,6 +94,15 @@ class FakeLocalStore implements LocalStore {
 
   /// Sent and draft meeting reviews, keyed 'uid|meetingId'.
   final Map<String, MeetingReview> meetingReviews = {};
+
+  /// Plan of the open club; a plan's id is its book id here.
+  final List<GroupMember> clubMembers = [
+    const GroupMember(uid: 'demo-efe', name: 'Efe', color: '#1F5874'),
+    const GroupMember(uid: 'demo-kerem', name: 'Kerem', color: '#B5433A'),
+    const GroupMember(uid: 'demo-elif', name: 'Elif', color: '#2F7A5C'),
+  ];
+  final List<({String bookId, String by})> planRows = [];
+  final Map<String, String> votes = {};
 
   /// Shelf entries and favorites, keyed 'uid|bookId'.
   final Map<String, BookReview> shelfReviews = {};
@@ -201,6 +210,50 @@ class FakeLocalStore implements LocalStore {
       updatedAt: now,
     );
     meetingRatings[key] = review.rating!;
+  }
+
+  @override
+  Future<List<GroupMember>> members(String groupId) async => clubMembers;
+
+  @override
+  Future<List<PlanItem>> plans(String uid, String groupId) async {
+    final list = [
+      for (final p in planRows)
+        PlanItem(
+          id: p.bookId,
+          book: books[p.bookId]!,
+          suggestedByUid: p.by,
+          suggestedByName:
+              clubMembers.where((m) => m.uid == p.by).firstOrNull?.name,
+          votes: votes.values.where((v) => v == p.bookId).length,
+          mine: votes[uid] == p.bookId,
+        ),
+    ];
+    // Stable: equal votes keep the order they were suggested in.
+    final order = {for (final (i, p) in list.indexed) p.id: i};
+    return list
+      ..sort((a, b) => a.votes != b.votes
+          ? b.votes.compareTo(a.votes)
+          : order[a.id]!.compareTo(order[b.id]!));
+  }
+
+  @override
+  Future<bool> addPlan(String uid, String groupId, Book book) async {
+    books[book.id] = book;
+    if (planRows.any((p) => p.bookId == book.id)) return false;
+    planRows.add((bookId: book.id, by: uid));
+    return true;
+  }
+
+  @override
+  Future<void> removePlan(String planId) async {
+    planRows.removeWhere((p) => p.bookId == planId);
+    votes.removeWhere((_, v) => v == planId);
+  }
+
+  @override
+  Future<void> vote(String uid, String groupId, String? planId) async {
+    planId == null ? votes.remove(uid) : votes[uid] = planId;
   }
 
   @override

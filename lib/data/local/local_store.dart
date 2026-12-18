@@ -23,6 +23,22 @@ abstract interface class LocalStore {
   Future<void> saveMembership(String uid, ClubGroup group, GroupRole role);
   Future<List<Membership>> groupsOf(String uid);
 
+  /// Everyone in the club, not only the accounts on this phone.
+  Future<void> saveMembers(String groupId, List<GroupMember> members);
+  Future<List<GroupMember>> members(String groupId);
+
+  // Plan (07): suggested books and votes
+
+  /// Most voted first, with [uid]'s own vote marked.
+  Future<List<PlanItem>> plans(String uid, String groupId);
+
+  /// Suggests [book] to the club. False if it is already on the plan.
+  Future<bool> addPlan(String uid, String groupId, Book book);
+  Future<void> removePlan(String planId);
+
+  /// Moves [uid]'s single vote to [planId]; null takes it back.
+  Future<void> vote(String uid, String groupId, String? planId);
+
   // Books and favorites
   Future<void> upsertBooks(List<Book> books);
   Future<void> addFavorite(String uid, Book book);
