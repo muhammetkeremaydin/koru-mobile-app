@@ -95,12 +95,25 @@ jobs:
         run: |
           xcrun simctl install "$PHONE" build/ios/iphonesimulator/Runner.app
           xcrun simctl install "$WATCH" build/ios/iphonesimulator/Runner.app/Watch/KoruWatch.app
+          # First launch of each side registers the pair (WCSession needs
+          # a restart after the first install on simulators).
+          xcrun simctl launch "$WATCH" com.team4.koru.watchkitapp
+          sleep 8
           xcrun simctl launch "$PHONE" com.team4.koru
           sleep 25
-          xcrun simctl launch "$WATCH" com.team4.koru.watchkitapp
+          xcrun simctl terminate "$WATCH" com.team4.koru.watchkitapp || true
+          xcrun simctl terminate "$PHONE" com.team4.koru || true
+          xcrun simctl launch "$PHONE" com.team4.koru
           sleep 20
+          xcrun simctl launch "$WATCH" com.team4.koru.watchkitapp
+          sleep 25
           xcrun simctl io "$PHONE" screenshot shots/phone.png
           xcrun simctl io "$WATCH" screenshot shots/watch-linked.png
+          xcrun simctl spawn "$PHONE" log show --last 3m --style compact \
+            --predicate 'eventMessage CONTAINS "KoruWatch"' > shots/phone-log.txt || true
+          xcrun simctl spawn "$WATCH" log show --last 3m --style compact \
+            --predicate 'eventMessage CONTAINS "KoruWatch"' > shots/watch-log.txt || true
+          tail -20 shots/phone-log.txt shots/watch-log.txt
 
       - name: Keep the screenshots on this test branch
         if: always()

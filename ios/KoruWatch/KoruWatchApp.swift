@@ -23,7 +23,6 @@ struct RootView: View {
   var body: some View {
     NavigationStack {
       content
-        .navigationTitle(store.snapshot?.groupName ?? "Koru")
     }
     .overlay(alignment: .bottom) { notice }
     .onChange(of: phase) { _, new in
@@ -89,7 +88,6 @@ struct EmptyMeetingView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 6) {
-      Label2(text: "Sıradaki buluşma")
       Text("Henüz planlanmadı")
         .font(.title3.weight(.semibold))
       if let leader {
@@ -99,6 +97,7 @@ struct EmptyMeetingView: View {
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
+    .navigationTitle("Sıradaki")
   }
 }
 
@@ -122,11 +121,11 @@ struct SetupView: View {
         .frame(width: 52, height: 52)
         .background(RoundedRectangle(cornerRadius: 10).fill(Koru.yellow))
         .accessibilityHidden(true)
-      Text("Koru").font(.title3.weight(.bold))
       Text(message)
         .font(.footnote)
         .multilineTextAlignment(.center)
         .foregroundStyle(.secondary)
     }
+    .navigationTitle("Koru")
   }
 }

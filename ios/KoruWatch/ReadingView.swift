@@ -10,8 +10,8 @@ struct ReadingView: View {
   private var share: Double { pages == 0 ? 0 : Double(page) / Double(pages) }
 
   var body: some View {
+    ScrollView {
     VStack(spacing: 6) {
-      Label2(text: "Okuma")
       ZStack {
         Circle().stroke(Koru.card, lineWidth: 8)
         Circle()
@@ -20,20 +20,21 @@ struct ReadingView: View {
           .rotationEffect(.degrees(-90))
         VStack(spacing: 0) {
           Text("\(page)")
-            .font(.system(size: 34, weight: .bold, design: .rounded))
+            .font(.system(size: 30, weight: .bold, design: .rounded))
             .monospacedDigit()
           Text("/ \(pages)")
             .font(.footnote)
             .foregroundStyle(.secondary)
         }
       }
-      .frame(width: 104, height: 104)
+      .frame(width: 92, height: 92)
       .accessibilityElement(children: .ignore)
       .accessibilityLabel("Sayfa \(page), toplam \(pages)")
       TimelineView(.periodic(from: .now, by: 3600)) { context in
         Text(Self.pace(page: page, pages: pages, until: next.date, now: context.date))
           .font(.footnote)
           .multilineTextAlignment(.center)
+          .fixedSize(horizontal: false, vertical: true)
           .foregroundStyle(.secondary)
       }
       NavigationLink {
@@ -43,6 +44,8 @@ struct ReadingView: View {
           .font(.footnote)
       }
     }
+    }
+    .navigationTitle("Okuma")
   }
 
   /// Pre-computed, so the wrist does not have to do the maths.
@@ -55,7 +58,7 @@ struct ReadingView: View {
     ).day ?? 0
     if days <= 0 { return "\(left) sayfa kaldı." }
     let perDay = Int((Double(left) / Double(days)).rounded(.up))
-    return "Buluşmaya kadar günde \(perDay) sayfa"
+    return "Buluşmaya kadar\ngünde \(perDay) sayfa"
   }
 }
 

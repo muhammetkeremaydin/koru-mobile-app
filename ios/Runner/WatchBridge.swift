@@ -40,6 +40,9 @@ final class WatchBridge: NSObject, WCSessionDelegate {
       lastSnapshot = snapshot
       var answer = status()
       answer["sent"] = push(snapshot)
+      #if DEBUG
+      NSLog("KoruWatchBridge publish %@", answer.description)
+      #endif
       result(answer)
     case "status":
       result(status())

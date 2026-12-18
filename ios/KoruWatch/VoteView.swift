@@ -33,11 +33,10 @@ struct VoteView: View {
             : "\(plan.title), \(plan.votes) oy")
           .accessibilityHint(plan.mine ? "Oyunu geri alır" : "Bu kitaba oy verir")
         }
-      } header: {
-        Label2(text: "Sıradaki kitap oylaması")
       } footer: {
         Text("Her üyenin tek oyu var.")
       }
     }
+    .navigationTitle("Oylama")
   }
 }

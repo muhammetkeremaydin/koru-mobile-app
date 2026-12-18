@@ -37,6 +37,9 @@ final class WatchStore: NSObject, ObservableObject, WCSessionDelegate {
   // MARK: Receiving
 
   private func apply(_ map: [String: Any]) {
+    #if DEBUG
+    NSLog("KoruWatch got snapshot: %@", String(describing: map["state"]))
+    #endif
     guard let new = Snapshot(map) else { return }
     DispatchQueue.main.async {
       // Context and message can arrive in any order; keep the newer one.
@@ -58,6 +61,9 @@ final class WatchStore: NSObject, ObservableObject, WCSessionDelegate {
 
   func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState,
                error: Error?) {
+    #if DEBUG
+    NSLog("KoruWatch session state=%d reachable=%d", activationState.rawValue, session.isReachable ? 1 : 0)
+    #endif
     let context = session.receivedApplicationContext
     if !context.isEmpty { apply(context) }
     DispatchQueue.main.async { self.reachable = session.isReachable }

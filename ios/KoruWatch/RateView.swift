@@ -12,14 +12,13 @@ struct RateView: View {
   private var rating: Int { Int(value.rounded()) }
 
   var body: some View {
-    VStack(spacing: 4) {
-      Label2(text: "Nasıldı?")
+    VStack(spacing: 2) {
       Text(meeting.title)
         .font(.footnote)
         .lineLimit(1)
         .foregroundStyle(.secondary)
       Text("\(rating)")
-        .font(.system(size: 52, weight: .bold, design: .rounded))
+        .font(.system(size: 46, weight: .bold, design: .rounded))
         .monospacedDigit()
         .foregroundStyle(rating >= 7 ? Koru.yellow : .white)
         .focusable(true)
@@ -29,7 +28,7 @@ struct RateView: View {
           sensitivity: .low, isContinuous: false, isHapticFeedbackEnabled: true
         )
         .accessibilityLabel("Buluşma puanı \(rating)")
-      Text("Döner tuşla 1-10")
+      Text("Döner tuşla 1–10")
         .font(.footnote)
         .foregroundStyle(.secondary)
       Button {
@@ -41,6 +40,7 @@ struct RateView: View {
       .tint(Koru.yellow)
       .foregroundStyle(.black)
     }
+    .navigationTitle("Nasıldı?")
     .onAppear { focused = true }
   }
 }

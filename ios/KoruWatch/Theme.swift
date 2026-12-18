@@ -22,18 +22,6 @@ extension Color {
   }
 }
 
-/// Small uppercase label, like the yellow labels on the phone.
-struct Label2: View {
-  let text: String
-  var color: Color = Koru.yellow
-
-  var body: some View {
-    Text(text.uppercased(with: Locale(identifier: "tr_TR")))
-      .font(.system(size: 12, weight: .bold, design: .rounded))
-      .foregroundStyle(color)
-  }
-}
-
 /// A book spine in the cloth colour of its cover on the phone.
 struct Spine: View {
   let color: String

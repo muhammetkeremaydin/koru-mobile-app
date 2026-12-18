@@ -10,7 +10,6 @@ struct NextMeetingView: View {
   var body: some View {
     ScrollView {
       VStack(alignment: .leading, spacing: 6) {
-        Label2(text: "Sıradaki buluşma")
         // Redraws every minute, also with the wrist down.
         TimelineView(.periodic(from: .now, by: 60)) { context in
           let left = Format.countdown(to: next.date, now: context.date)
@@ -38,29 +37,29 @@ struct NextMeetingView: View {
           }
         }
         if !dimmed {
-          Text(next.location)
-            .font(.footnote)
-            .foregroundStyle(.secondary)
-          if let chapters = next.chapters {
-            Text(chapters)
-              .font(.footnote)
-              .foregroundStyle(.secondary)
-          }
-          Text(attendeeLine)
-            .font(.footnote)
-            .padding(.top, 2)
           answer
-            .padding(.top, 4)
+            .padding(.top, 2)
+          VStack(alignment: .leading, spacing: 2) {
+            Label(next.location, systemImage: "mappin")
+            if let chapters = next.chapters {
+              Label(chapters, systemImage: "bookmark")
+            }
+            Label(attendeeLine, systemImage: "person.2")
+          }
+          .font(.footnote)
+          .foregroundStyle(.secondary)
+          .padding(.top, 4)
         }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
     }
+    .navigationTitle("Sıradaki")
   }
 
   private var attendeeLine: String {
-    if next.attendees == 0 { return "Henüz kimse geleceğini söylemedi." }
+    if next.attendees == 0 { return "Henüz kimse gelmiyor" }
     let names = Format.names(next.names, andMe: next.coming == "yes")
-    return "\(next.attendees) kişi geliyor: \(names)"
+    return "\(next.attendees) kişi: \(names)"
   }
 
   /// One main button; the other answer stays as a quiet text button.
