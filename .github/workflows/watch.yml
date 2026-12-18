@@ -8,6 +8,9 @@ on:
     branches: [watch-ci]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15
@@ -57,7 +60,7 @@ jobs:
 
       - name: Build the iPhone app (with the watch app inside)
         run: |
-          flutter build ios --simulator --debug -d "$PHONE"
+          flutter build ios --simulator --debug -d "$PHONE" --dart-define=KORU_CI_DEMO=true
           ls build/ios/iphonesimulator/Runner.app/Watch/KoruWatch.app
 
       - name: Build the watch app on its own
@@ -68,7 +71,10 @@ jobs:
             -destination 'generic/platform=watchOS Simulator' \
             -derivedDataPath build/watch \
             CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
-            build | tail -40
+            build > watch-build.log
+          tail -5 watch-build.log
+          echo "Warnings in Koru's own Swift files:"
+          grep -E "KoruWatch/.*warning:" watch-build.log | sort -u || echo none
           ls build/watch/Build/Products/Debug-watchsimulator/KoruWatch.app
 
       - name: Watch screenshots (demo data)
@@ -96,8 +102,12 @@ jobs:
           xcrun simctl io "$PHONE" screenshot shots/phone.png
           xcrun simctl io "$WATCH" screenshot shots/watch-linked.png
 
-      - uses: actions/upload-artifact@v4
+      - name: Keep the screenshots on this test branch
         if: always()
-        with:
-          name: watch-screenshots
-          path: shots/
+        run: |
+          [ -d shots ] || exit 0
+          git config user.name "Koru CI"
+          git config user.email "noreply@koru.invalid"
+          git add -f shots
+          git commit -m "ci: screenshots from run $GITHUB_RUN_NUMBER" || exit 0
+          git push

@@ -29,6 +29,19 @@ Future<void> main() async {
   // The first start still opens on the login screen.
   if (await seedDemoData(store)) await store.signOutCurrent();
   final session = await SessionKeeper(store).restore();
+  // Only in the CI build (--dart-define=KORU_CI_DEMO=true): open straight
+  // into the demo club, so the iPhone-watch check has data to show.
+  if (const bool.fromEnvironment('KORU_CI_DEMO') && !session.signedIn) {
+    final accounts = await store.accountsOnDevice();
+    if (accounts.isNotEmpty) {
+      final me = accounts.first;
+      final groups = await store.groupsOf(me.uid);
+      session.signIn(uid: me.uid, displayName: me.displayName);
+      if (groups.isNotEmpty) {
+        session.chooseGroup(groups.first.group.id, groups.first.group.name);
+      }
+    }
+  }
   runApp(KoruApp(
     themeController: themeController,
     store: store,
