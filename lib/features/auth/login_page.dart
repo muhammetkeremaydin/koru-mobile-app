@@ -29,6 +29,7 @@ class LoginPage extends StatelessWidget {
       (a) => a.uid == demoUid,
       orElse: () => accounts.first,
     );
+    await store.rememberLogin(account);
     session.signIn(uid: account.uid, displayName: account.displayName);
   }
 

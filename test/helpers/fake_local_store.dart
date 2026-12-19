@@ -85,6 +85,7 @@ class FakeLocalStore implements LocalStore {
 
   final DateTime now;
   final List<Account> accounts = [];
+  String? currentUid;
   final Map<String, List<Membership>> memberships = {};
   final Map<String, Book> books = {};
   final List<Meeting> meetings = [];
@@ -123,6 +124,18 @@ class FakeLocalStore implements LocalStore {
 
   @override
   Future<List<Account>> accountsOnDevice() async => List.of(accounts);
+
+  @override
+  Future<void> rememberLogin(Account account) async {
+    currentUid = account.uid;
+  }
+
+  @override
+  Future<Account?> currentAccount() async =>
+      accounts.where((a) => a.uid == currentUid).firstOrNull;
+
+  @override
+  Future<void> signOutCurrent() async => currentUid = null;
 
   @override
   Future<List<Membership>> groupsOf(String uid) async =>

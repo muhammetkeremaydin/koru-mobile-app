@@ -9,6 +9,7 @@ import 'app/data_sync.dart';
 import 'app/router.dart';
 import 'app/routes.dart';
 import 'app/session_controller.dart';
+import 'app/session_keeper.dart';
 import 'core/theme/koru_theme.dart';
 import 'core/theme/theme_controller.dart';
 import 'data/local/demo_seed.dart';
@@ -23,8 +24,14 @@ Future<void> main() async {
   final themeController = await ThemeController.load();
   final store = await SqliteLocalStore.open();
   // Fills an empty device with the demo club; real data comes in step 6.
-  await seedDemoData(store);
-  runApp(KoruApp(themeController: themeController, store: store));
+  // The first start still opens on the login screen.
+  if (await seedDemoData(store)) await store.signOutCurrent();
+  final session = await SessionKeeper(store).restore();
+  runApp(KoruApp(
+    themeController: themeController,
+    store: store,
+    session: session,
+  ));
 }
 
 /// The bundled fonts are OFL licensed; their licenses appear on the
