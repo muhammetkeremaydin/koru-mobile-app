@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../format/dates.dart';
+import '../layout/adaptive.dart';
 import '../theme/koru_colors.dart';
 import 'koru_choice.dart';
 
@@ -24,7 +25,7 @@ class MonthPickerField extends StatelessWidget {
   final ValueChanged<DateTime> onChanged;
 
   Future<void> _open(BuildContext context) async {
-    final picked = await showModalBottomSheet<DateTime>(
+    final picked = await showKoruSheet<DateTime>(
       context: context,
       showDragHandle: true,
       builder: (context) => _MonthSheet(initial: value, last: last),
@@ -138,7 +139,8 @@ class _MonthSheetState extends State<_MonthSheet> {
             ),
             const SizedBox(height: 12),
             GridView.count(
-              crossAxisCount: 4,
+              // Two rows instead of three when the phone is sideways.
+              crossAxisCount: context.isLandscape ? 6 : 4,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               mainAxisSpacing: 6,

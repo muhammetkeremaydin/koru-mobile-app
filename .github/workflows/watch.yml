@@ -1,5 +1,6 @@
-# Builds the iPhone app with its Apple Watch companion on a GitHub Mac and
-# takes screenshots of the watch app (demo data). Nobody on the team needs
+# Builds the iPhone app with its Apple Watch companion on a GitHub Mac,
+# runs the Flutter tests and takes screenshots of the watch app (demo data).
+# Start it from the "Actions" tab (Run workflow). Nobody on the team needs
 # Xcode for this check; see the "Actions" tab of the repository.
 name: iOS + Apple Watch
 
@@ -7,9 +8,6 @@ on:
   push:
     branches: [watch-ci]
   workflow_dispatch:
-
-permissions:
-  contents: write
 
 jobs:
   build:
@@ -60,7 +58,7 @@ jobs:
 
       - name: Build the iPhone app (with the watch app inside)
         run: |
-          flutter build ios --simulator --debug -d "$PHONE" --dart-define=KORU_CI_DEMO=true
+          flutter build ios --simulator --debug -d "$PHONE"
           ls build/ios/iphonesimulator/Runner.app/Watch/KoruWatch.app
 
       - name: Build the watch app on its own
@@ -91,54 +89,7 @@ jobs:
           xcrun simctl terminate "$WATCH" com.team4.koru.watchkitapp || true
           xcrun simctl uninstall "$WATCH" com.team4.koru.watchkitapp
 
-      - name: iPhone and watch talking (no demo data)
-        run: |
-          # Install the iPhone app only: the paired watch gets the embedded
-          # watch app as a companion install, like from Xcode or the App Store.
-          xcrun simctl install "$PHONE" build/ios/iphonesimulator/Runner.app
-          for i in $(seq 1 12); do
-            xcrun simctl listapps "$WATCH" | grep -q watchkitapp && break
-            sleep 10
-          done
-          if xcrun simctl listapps "$WATCH" | grep -q watchkitapp; then
-            echo "Companion install done"
-          else
-            echo "No companion install; installing the watch app directly"
-            xcrun simctl install "$WATCH" build/ios/iphonesimulator/Runner.app/Watch/KoruWatch.app
-          fi
-          sleep 30
-          xcrun simctl launch "$PHONE" com.team4.koru
-          sleep 25
-          launch_watch() {
-            for t in 1 2 3 4 5 6; do
-              xcrun simctl launch "$WATCH" com.team4.koru.watchkitapp && return 0
-              sleep 15
-            done
-            return 1
-          }
-          launch_watch
-          sleep 20
-          # WCSession needs a restart after the first install on simulators.
-          xcrun simctl terminate "$PHONE" com.team4.koru || true
-          xcrun simctl launch "$PHONE" com.team4.koru
-          sleep 25
-          xcrun simctl terminate "$WATCH" com.team4.koru.watchkitapp || true
-          launch_watch
-          sleep 25
-          xcrun simctl io "$PHONE" screenshot shots/phone.png
-          xcrun simctl io "$WATCH" screenshot shots/watch-linked.png
-          xcrun simctl spawn "$PHONE" log show --last 4m --style compact \
-            --predicate 'subsystem == "com.team4.koru"' > shots/phone-log.txt || true
-          xcrun simctl spawn "$WATCH" log show --last 4m --style compact \
-            --predicate 'subsystem == "com.team4.koru" OR (process == "KoruWatch" AND eventMessage CONTAINS "WCSessionState")' > shots/watch-log.txt || true
-          tail -20 shots/phone-log.txt shots/watch-log.txt
-
-      - name: Keep the screenshots on this test branch
-        if: always()
-        run: |
-          [ -d shots ] || exit 0
-          git config user.name "Koru CI"
-          git config user.email "noreply@koru.invalid"
-          git add -f shots
-          git commit -m "ci: screenshots from run $GITHUB_RUN_NUMBER" || exit 0
-          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watch-screenshots
+          path: shots/

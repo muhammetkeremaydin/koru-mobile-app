@@ -60,7 +60,7 @@ class _PlanBody extends StatelessWidget {
     PlanItem item,
   ) async {
     if (!vm.canRemove(item)) return;
-    final action = await showModalBottomSheet<_PlanAction>(
+    final action = await showKoruSheet<_PlanAction>(
       context: context,
       useRootNavigator: true,
       builder: (sheet) => SafeArea(

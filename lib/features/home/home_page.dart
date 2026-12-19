@@ -56,60 +56,78 @@ class _HomeBody extends StatelessWidget {
         final next = vm.next;
         final last = vm.last;
         final leader = vm.leader;
+        final club = _ClubCard(
+          name: context.watch<SessionController>().groupName ?? '',
+          memberCount: vm.memberCount,
+          onNewMeeting: vm.canManage ? () => openNewMeeting(context) : null,
+        );
+        final nextPart = <Widget>[
+          const Align(
+            alignment: Alignment.centerLeft,
+            child: HighlightLabel('Sıradaki buluşma'),
+          ),
+          const SizedBox(height: 14),
+          if (next == null)
+            Text(
+              'Planlanmış buluşma yok. Sıradaki kitabı Plan '
+              'sekmesinden önerebilirsin.',
+              style: text.bodyLarge,
+            )
+          else
+            _NextMeetingCard(
+              item: next,
+              attendees: vm.attendees,
+              uid: vm.uid,
+              onOpen: () => context.go(Routes.meeting(next.meeting.id)),
+              onAnswer: (coming) => vm.answerNext(coming: coming),
+            ),
+        ];
+        final morePart = <Widget>[
+          if (leader != null) ...[
+            const SizedBox(height: 32),
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: HighlightLabel('Oylamada önde'),
+            ),
+            _LeaderRow(
+              leader: leader,
+              onTap: () => context.go(Routes.plan),
+            ),
+          ],
+          if (last != null) ...[
+            const SizedBox(height: 32),
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: HighlightLabel('Son buluşma'),
+            ),
+            const SizedBox(height: 6),
+            MeetingRow(
+              item: last,
+              onTap: () => context.go(Routes.meeting(last.meeting.id)),
+            ),
+          ],
+        ];
         return NotebookPaper(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(28, 24, 20, 32),
-            children: [
-              _ClubCard(
-                name: context.watch<SessionController>().groupName ?? '',
-                memberCount: vm.memberCount,
-                onNewMeeting:
-                    vm.canManage ? () => openNewMeeting(context) : null,
-              ),
-              const SizedBox(height: 28),
-              const Align(
-                alignment: Alignment.centerLeft,
-                child: HighlightLabel('Sıradaki buluşma'),
-              ),
-              const SizedBox(height: 14),
-              if (next == null)
-                Text(
-                  'Planlanmış buluşma yok. Sıradaki kitabı Plan '
-                  'sekmesinden önerebilirsin.',
-                  style: text.bodyLarge,
-                )
-              else
-                _NextMeetingCard(
-                  item: next,
-                  attendees: vm.attendees,
-                  uid: vm.uid,
-                  onOpen: () => context.go(Routes.meeting(next.meeting.id)),
-                  onAnswer: (coming) => vm.answerNext(coming: coming),
-                ),
-              if (leader != null) ...[
-                const SizedBox(height: 32),
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: HighlightLabel('Oylamada önde'),
-                ),
-                _LeaderRow(
-                  leader: leader,
-                  onTap: () => context.go(Routes.plan),
-                ),
-              ],
-              if (last != null) ...[
-                const SizedBox(height: 32),
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: HighlightLabel('Son buluşma'),
-                ),
-                const SizedBox(height: 6),
-                MeetingRow(
-                  item: last,
-                  onTap: () => context.go(Routes.meeting(last.meeting.id)),
-                ),
-              ],
-            ],
+          child: LayoutBuilder(
+            builder: (context, box) {
+              // Sideways: the club and the vote on the left, the next
+              // meeting (with its RSVP) on the right, both in view.
+              if (context.showsTwoPanes(box.maxWidth)) {
+                return TwoPaneLists(
+                  start: [club, ...morePart],
+                  end: nextPart,
+                );
+              }
+              return ListView(
+                padding: const EdgeInsets.fromLTRB(28, 24, 20, 32),
+                children: [
+                  club,
+                  const SizedBox(height: 28),
+                  ...nextPart,
+                  ...morePart,
+                ],
+              );
+            },
           ),
         );
       },
