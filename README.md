@@ -55,6 +55,23 @@ Team 4 · Yıldız Technical University · Fall 2026 · Repository: [muhammetker
 | Offline meeting history, favorites, saved accounts, review drafts, personal shelf (books read and meetings attended) | Local DB: `sqflite` (SQLite), `shared_preferences` |
 | Review tabs, vote and RSVP transitions | Animation |
 
+## Apple Watch companion (watchOS)
+
+Flutter does not compile to watchOS, so the watch app is native SwiftUI (`ios/KoruWatch`), embedded in the iPhone app. It talks to Flutter through a two-hop bridge: Dart `MethodChannel('koru/watch')` → `ios/Runner/WatchBridge.swift` → WatchConnectivity (`WCSession`) → the watch. Only the quick, wrist-sized tasks are on the watch; everything else stays on the phone.
+
+| Page (turn the Digital Crown) | What it does |
+| --- | --- |
+| Nasıldı? | Right after a meeting you went to (14 days): pick 1–10 with the crown, send |
+| Sıradaki buluşma | Countdown, book, place, who is coming; one button: Geliyorum / Gelemiyorum |
+| Okuma | Progress ring for the meeting's book and pages per day until the meeting; crown page editor |
+| Oylama | The top suggested books; one tap gives your single vote, a second tap takes it back |
+
+- **Phone → watch:** after every data change the phone builds a snapshot (`lib/app/watch/watch_snapshot.dart`) and sends it as the application context, so the watch has the latest state even if it was closed. The watch keeps it on disk and works with the phone away.
+- **Watch → phone:** `sendMessage` with a reply when the phone is reachable, `transferUserInfo` (queued) when it is not. The phone checks every action again with the same rules as its screens (`lib/app/watch/watch_actions.dart`) and the watch shows the answer.
+- **Watch design:** black OLED background, rounded monospaced numbers, one main action per page, details hidden in Always-On (`isLuminanceReduced`), haptics on actions. The phone shows the watch state under Profil › Hesap › Apple Watch.
+
+**Run it:** open `ios/Runner.xcworkspace` in Xcode, run `flutter run` on an iPhone simulator that is paired with an Apple Watch simulator, then choose the **KoruWatch** scheme and the paired watch and press Run. Without the phone the watch can show sample data: Product › Scheme › Edit Scheme › Arguments › enable `-demo YES`. The workflow in `.github/workflows/watch.yml` builds both on a GitHub Mac and takes screenshots.
+
 ## Tech stack (planned)
 
 Flutter 3 · Dart 3 · `firebase_core` · `firebase_auth` · `cloud_firestore` · `sqflite` · `provider` · `go_router` · `http` · `shared_preferences` · `google_fonts` · `intl` · `share_plus` · `url_launcher` · `app_links`
@@ -66,7 +83,8 @@ docs/          PDFs for the milestone (+ diagram sources in docs/src)
 design/        wireframes/ and mockups/ (SVG, importable into Figma), previews/ (PNG), FIGMA.md
 lib/core/      theme/ (Notebook palette, type scale, light/dark) and widgets/ (shared UI parts)
 lib/data/      models/ (plain Dart classes) and local/ (SQLite schema, DAOs, LocalStore)
-lib/app/       routing (go_router: login guard, 4 tabs with their own back stacks), session
+lib/app/       routing (go_router: login guard, 4 tabs with their own back stacks), session, watch/ (bridge to the Apple Watch)
+ios/KoruWatch/ the Apple Watch app (SwiftUI); ios/Runner/WatchBridge.swift connects it to Flutter
 lib/features/  one folder per screen group (auth, groups, home, meetings, plan, profile)
 assets/fonts/  Bricolage Grotesque and Literata (variable fonts, OFL)
 test/          unit tests; test/local runs the database against in-memory SQLite

@@ -1,0 +1,95 @@
+# Builds the iPhone app with its Apple Watch companion on a GitHub Mac,
+# runs the Flutter tests and takes screenshots of the watch app (demo data).
+# Start it from the "Actions" tab (Run workflow). Nobody on the team needs
+# Xcode for this check; see the "Actions" tab of the repository.
+name: iOS + Apple Watch
+
+on:
+  push:
+    branches: [watch-ci]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          # The version the team builds with (pubspec.lock), not the newest.
+          flutter-version: 3.44.x
+          channel: stable
+          cache: true
+
+      - name: Flutter analyze and tests
+        run: |
+          flutter --version
+          flutter pub get
+          flutter analyze
+          flutter test
+
+      - name: Pick a paired iPhone + Apple Watch simulator
+        run: |
+          xcrun simctl list pairs
+          python3 - <<'PY' > sims.env
+          import json, subprocess
+          pairs = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "pairs", "available", "-j"]))["pairs"]
+          if pairs:
+              pid, p = sorted(pairs.items())[-1]
+              print(f"PAIR={pid}\nPHONE={p['phone']['udid']}\nWATCH={p['watch']['udid']}")
+          else:
+              devs = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))["devices"]
+              phones = [d for k, v in devs.items() if "iOS" in k for d in v if d["name"].startswith("iPhone")]
+              watches = [d for k, v in devs.items() if "watchOS" in k for d in v]
+              phone, watch = phones[-1]["udid"], watches[-1]["udid"]
+              pid = subprocess.check_output(["xcrun", "simctl", "pair", watch, phone]).decode().strip()
+              print(f"PAIR={pid}\nPHONE={phone}\nWATCH={watch}")
+          PY
+          cat sims.env
+          cat sims.env >> "$GITHUB_ENV"
+          . ./sims.env
+          xcrun simctl pair_activate "$PAIR" || true
+          xcrun simctl boot "$PHONE" || true
+          xcrun simctl boot "$WATCH" || true
+          xcrun simctl bootstatus "$PHONE" -b
+          xcrun simctl bootstatus "$WATCH" -b
+
+      - name: Build the iPhone app (with the watch app inside)
+        run: |
+          flutter build ios --simulator --debug -d "$PHONE"
+          ls build/ios/iphonesimulator/Runner.app/Watch/KoruWatch.app
+
+      - name: Build the watch app on its own
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/Runner.xcodeproj -scheme KoruWatch \
+            -configuration Debug \
+            -destination 'generic/platform=watchOS Simulator' \
+            -derivedDataPath build/watch \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
+            build > watch-build.log
+          tail -5 watch-build.log
+          echo "Warnings in Koru's own Swift files:"
+          grep -E "KoruWatch/.*warning:" watch-build.log | sort -u || echo none
+          ls build/watch/Build/Products/Debug-watchsimulator/KoruWatch.app
+
+      - name: Watch screenshots (demo data)
+        run: |
+          APP=build/watch/Build/Products/Debug-watchsimulator/KoruWatch.app
+          xcrun simctl install "$WATCH" "$APP"
+          mkdir -p shots
+          for PAGE in -1 0 1 2; do
+            xcrun simctl terminate "$WATCH" com.team4.koru.watchkitapp || true
+            xcrun simctl launch "$WATCH" com.team4.koru.watchkitapp -demo YES -page "$PAGE"
+            sleep 6
+            xcrun simctl io "$WATCH" screenshot "shots/watch-demo-page$PAGE.png"
+          done
+          xcrun simctl terminate "$WATCH" com.team4.koru.watchkitapp || true
+          xcrun simctl uninstall "$WATCH" com.team4.koru.watchkitapp
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watch-screenshots
+          path: shots/
