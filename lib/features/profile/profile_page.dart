@@ -60,7 +60,7 @@ class _ProfileBody extends StatelessWidget {
 
   Future<void> _openAccountMenu(BuildContext context) async {
     final watch = context.read<WatchBridge?>();
-    final action = await showModalBottomSheet<_AccountAction>(
+    final action = await showKoruSheet<_AccountAction>(
       context: context,
       useRootNavigator: true,
       builder: (sheet) {
@@ -77,8 +77,7 @@ class _ProfileBody extends StatelessWidget {
               tile(Icons.groups_outlined, 'Grubu değiştir',
                   _AccountAction.changeGroup),
               if (watch != null)
-                tile(Icons.watch_outlined, 'Apple Watch',
-                    _AccountAction.watch),
+                tile(Icons.watch_outlined, 'Apple Watch', _AccountAction.watch),
               tile(Icons.palette_outlined, 'Stil rehberi',
                   _AccountAction.styleGuide),
               tile(Icons.logout, 'Çıkış yap', _AccountAction.signOut),
@@ -94,7 +93,7 @@ class _ProfileBody extends StatelessWidget {
       case _AccountAction.watch:
         if (watch == null) return;
         watch.refreshStatus();
-        await showModalBottomSheet<void>(
+        await showKoruSheet<void>(
           context: context,
           useRootNavigator: true,
           builder: (_) => WatchStatusSheet(watch: watch),
@@ -115,40 +114,59 @@ class _ProfileBody extends StatelessWidget {
       builder: (context) {
         final stats = vm.stats;
         final role = vm.role;
-        return NotebookPaper(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(28, 24, 20, 32),
-            children: [
-              ProfileHeader(
-                name: session.displayName ?? '',
-                group: session.groupName ?? '',
-                role: role == null ? null : roleLabel(role),
-                onAccount: () => _openAccountMenu(context),
-              ),
-              const SizedBox(height: 18),
-              const InkRule(),
-              StatsRow(
-                values: [
-                  ('${stats?.attended ?? 0}', 'Buluşma'),
-                  ('${stats?.booksFinished ?? 0}', 'Kitap'),
-                  (formatRating(stats?.averageBookRating), 'Ort. puan'),
-                ],
-              ),
-              const SizedBox(height: 14),
-              KoruSegmented<ProfileTab>(
-                segments: const [
-                  KoruSegment(ProfileTab.books, 'Okuduklarım'),
-                  KoruSegment(ProfileTab.meetings, 'Buluşmalarım'),
-                ],
-                selected: vm.tab,
-                onChanged: vm.setTab,
-              ),
-              const SizedBox(height: 10),
-              ...switch (vm.tab) {
-                ProfileTab.books => _books(context, vm),
-                ProfileTab.meetings => _meetings(context, vm),
-              },
+        final summary = <Widget>[
+          ProfileHeader(
+            name: session.displayName ?? '',
+            group: session.groupName ?? '',
+            role: role == null ? null : roleLabel(role),
+            onAccount: () => _openAccountMenu(context),
+          ),
+          const SizedBox(height: 18),
+          const InkRule(),
+          StatsRow(
+            values: [
+              ('${stats?.attended ?? 0}', 'Buluşma'),
+              ('${stats?.booksFinished ?? 0}', 'Kitap'),
+              (formatRating(stats?.averageBookRating), 'Ort. puan'),
             ],
+          ),
+        ];
+        final lists = <Widget>[
+          KoruSegmented<ProfileTab>(
+            segments: const [
+              KoruSegment(ProfileTab.books, 'Okuduklarım'),
+              KoruSegment(ProfileTab.meetings, 'Buluşmalarım'),
+            ],
+            selected: vm.tab,
+            onChanged: vm.setTab,
+          ),
+          const SizedBox(height: 10),
+          ...switch (vm.tab) {
+            ProfileTab.books => _books(context, vm),
+            ProfileTab.meetings => _meetings(context, vm),
+          },
+        ];
+        return NotebookPaper(
+          child: LayoutBuilder(
+            builder: (context, box) {
+              // Sideways: who you are stays on the left while the shelf
+              // or the meetings scroll on the right.
+              if (context.showsTwoPanes(box.maxWidth)) {
+                return TwoPaneLists(
+                  start: summary,
+                  end: lists,
+                  startFlex: 4,
+                );
+              }
+              return ListView(
+                padding: const EdgeInsets.fromLTRB(28, 24, 20, 32),
+                children: [
+                  ...summary,
+                  const SizedBox(height: 14),
+                  ...lists,
+                ],
+              );
+            },
           ),
         );
       },

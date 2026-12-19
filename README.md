@@ -54,6 +54,7 @@ Team 4 · Yıldız Technical University · Fall 2026 · Repository: [muhammetker
 | Book search (Open Library) | Networking: `http` + JSON |
 | Offline meeting history, favorites, saved accounts, review drafts, personal shelf (books read and meetings attended) | Local DB: `sqflite` (SQLite), `shared_preferences` |
 | Review tabs, vote and RSVP transitions | Animation |
+| Works upright and sideways: the tabs move to a side rail, home, meeting detail and profile split into two columns, content keeps a readable width and stays out of the notch | Responsive layout (`MediaQuery.orientationOf`, `LayoutBuilder`, `NavigationRail`) |
 
 ## Apple Watch companion (watchOS)
 
@@ -81,7 +82,7 @@ Flutter 3 · Dart 3 · `firebase_core` · `firebase_auth` · `cloud_firestore` �
 ```
 docs/          PDFs for the milestone (+ diagram sources in docs/src)
 design/        wireframes/ and mockups/ (SVG, importable into Figma), previews/ (PNG), FIGMA.md
-lib/core/      theme/ (Notebook palette, type scale, light/dark) and widgets/ (shared UI parts)
+lib/core/      theme/ (Notebook palette, type scale, light/dark), widgets/ (shared UI parts) and layout/ (upright and sideways layouts)
 lib/data/      models/ (plain Dart classes) and local/ (SQLite schema, DAOs, LocalStore)
 lib/app/       routing (go_router: login guard, 4 tabs with their own back stacks), session, watch/ (bridge to the Apple Watch)
 ios/KoruWatch/ the Apple Watch app (SwiftUI); ios/Runner/WatchBridge.swift connects it to Flutter

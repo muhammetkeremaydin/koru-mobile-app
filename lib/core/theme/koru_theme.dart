@@ -91,5 +91,30 @@ ThemeData buildKoruTheme(Brightness brightness) {
         return IconThemeData(color: selected ? c.onHighlight : c.muted);
       }),
     ),
+    // The same four tabs on the left side when the phone is sideways.
+    navigationRailTheme: NavigationRailThemeData(
+      backgroundColor: c.surface,
+      indicatorColor: c.highlight,
+      useIndicator: true,
+      minWidth: 88,
+      labelType: NavigationRailLabelType.all,
+      groupAlignment: 0,
+      selectedIconTheme: IconThemeData(color: c.onHighlight),
+      unselectedIconTheme: IconThemeData(color: c.muted),
+      selectedLabelTextStyle: koruStyle(
+        KoruFonts.display,
+        13,
+        700,
+        height: 1.2,
+        color: c.text,
+      ),
+      unselectedLabelTextStyle: koruStyle(
+        KoruFonts.display,
+        13,
+        500,
+        height: 1.2,
+        color: c.muted,
+      ),
+    ),
   );
 }
